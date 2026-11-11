@@ -1,9 +1,9 @@
-import { Dialog, DialogContent } from '@mui/material';
-import { IWish, IWishReply, IWishWithReplies } from '../../types/ticket';
-import { IUserRelation } from '../../types/user_relation';
-import EmojiPicker, { EmojiClickData, SuggestionMode } from 'emoji-picker-react';
-import ja from 'emoji-picker-react/dist/data/emojis-ja';
-import useWishContext from '../../hooks/useWishContext';
+import { Dialog, DialogContent } from "@mui/material";
+import EmojiPicker, { type EmojiClickData, SuggestionMode } from "emoji-picker-react";
+import ja from "emoji-picker-react/dist/data/emojis-ja";
+import useWishContext from "../../hooks/useWishContext";
+import type { IWish, IWishReply, IWishWithReplies } from "../../types/ticket";
+import type { IUserRelation } from "../../types/user_relation";
 
 export interface IWishReplyWithWishId extends IWishReply {
     wishId: string;
@@ -21,16 +21,16 @@ const ReactionsDialog = ({ onClose, wish, wishReply, currentRelation }: Reaction
     const addReaction = (e: EmojiClickData) => {
         if (wish !== undefined) {
             updateReactions(currentRelation.id, wish.id, wish.reactions + e.emoji)
-                .then(_ => {
+                .then((_) => {
                     onClose();
                 })
-                .catch(_ => {});
+                .catch((_) => {});
         } else if (wishReply !== undefined) {
             updateReplyReactions(currentRelation.id, wishReply.id, wishReply.reactions + e.emoji, wishReply.wishId)
-                .then(_ => {
+                .then((_) => {
                     onClose();
                 })
-                .catch(_ => {});
+                .catch((_) => {});
         }
     };
     return (

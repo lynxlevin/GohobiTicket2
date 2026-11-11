@@ -1,6 +1,6 @@
-import { Dialog, DialogContent, Typography } from '@mui/material';
-import { format } from 'date-fns';
-import { IUser } from '../../types/user';
+import { Dialog, DialogContent, Typography } from "@mui/material";
+import { format } from "date-fns";
+import type { IUser } from "../../types/user";
 
 interface TicketDetail {
     giving_user_id: number;
@@ -22,7 +22,7 @@ const DetailDialog = (props: DetailDialogProps) => {
         <Dialog open={true} onClose={onClose} fullWidth>
             <DialogContent>
                 {me !== undefined && <Typography textAlign="right">{ticket.giving_user_id === me.id ? me.username : relatedUserName}からのお礼</Typography>}
-                <Typography textAlign="right">{format(new Date(ticket.gift_date), 'yyyy-MM-dd')}</Typography>
+                <Typography textAlign="right">{format(new Date(ticket.gift_date), "yyyy-MM-dd")}</Typography>
                 <Typography mt={1} whiteSpace="pre-wrap">
                     {ticket.description}
                 </Typography>

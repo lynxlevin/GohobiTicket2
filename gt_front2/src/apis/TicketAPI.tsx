@@ -1,7 +1,7 @@
-import { AxiosResponse } from 'axios';
-import client from './axios';
-import { ITicket } from '../types/ticket';
-import { format } from 'date-fns';
+import type { AxiosResponse } from "axios";
+import { format } from "date-fns";
+import type { ITicket } from "../types/ticket";
+import client from "./axios";
 
 export interface ListTicketsRequest {
     userRelationId: number;
@@ -20,7 +20,7 @@ interface UpsertTicketResponse {
 
 interface UseTicketResponse {
     ticket: ITicket;
-    web_push_result: 'Sent' | 'NotSent';
+    web_push_result: "Sent" | "NotSent";
 }
 
 export interface CreateTicketRequest {
@@ -32,15 +32,15 @@ export interface CreateTicketRequest {
 }
 
 export const TicketAPI = {
-    BASE_URL: '/api/tickets/',
+    BASE_URL: "/api/tickets/",
 
     list: async ({ userRelationId, isGiving, giftDateGte, giftDateLte }: ListTicketsRequest): Promise<AxiosResponse<ListTicketsResponse>> => {
         let url = TicketAPI.BASE_URL;
         const queries = [`user_relation_id=${userRelationId}`];
-        isGiving ? queries.push('is_giving') : queries.push('is_receiving');
-        if (giftDateGte) queries.push(`gift_date_gte=${format(giftDateGte, 'yyyy-MM-dd')}`);
-        if (giftDateLte) queries.push(`gift_date_lte=${format(giftDateLte, 'yyyy-MM-dd')}`);
-        url += `?${queries.join('&')}`;
+        isGiving ? queries.push("is_giving") : queries.push("is_receiving");
+        if (giftDateGte) queries.push(`gift_date_gte=${format(giftDateGte, "yyyy-MM-dd")}`);
+        if (giftDateLte) queries.push(`gift_date_lte=${format(giftDateLte, "yyyy-MM-dd")}`);
+        url += `?${queries.join("&")}`;
         return await client.get(url);
     },
     create: async (props: CreateTicketRequest): Promise<AxiosResponse<UpsertTicketResponse>> => {

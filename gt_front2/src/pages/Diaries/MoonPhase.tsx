@@ -1,6 +1,6 @@
-import { css } from '@emotion/react';
-import styled from '@emotion/styled';
-import { CardMedia } from '@mui/material';
+import { css } from "@emotion/react";
+import styled from "@emotion/styled";
+import { CardMedia } from "@mui/material";
 
 interface MoonPhaseProps {
     date: Date;
@@ -94,7 +94,7 @@ const MoonPhase = (props: MoonPhaseProps) => {
 
     const moonPhase = getMoonPhase(date);
     // Use this image: https://www.ac-illust.com/main/detail.php?id=2556717&word=月%E3%80%80満ち欠け&data_type=&from_order_history=&downloader_register=success#goog_rewarded
-    const moonPhaseImage = '/free_images/moon_phase.png';
+    const moonPhaseImage = "/free_images/moon_phase.png";
 
     return (
         <MoonPhaseDiv roundedMoonPhase={Math.round(moonPhase) as MoonImagePositionsKey}>

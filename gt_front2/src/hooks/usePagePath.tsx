@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useMemo } from "react";
+import { useLocation, useParams } from "react-router-dom";
 
-export type PagePath = 'giving_tickets' | 'receiving_tickets' | 'diaries' | 'search';
+export type PagePath = "giving_tickets" | "receiving_tickets" | "diaries" | "search";
 const usePagePath = () => {
     const pathParams = useParams();
     const location = useLocation();
@@ -16,7 +16,7 @@ const usePagePath = () => {
     }, [pathParams.wishId]);
 
     const pagePath = useMemo(() => {
-        return location.pathname.split('/').at(-1) as PagePath;
+        return location.pathname.split("/").at(-1) as PagePath;
     }, [location.pathname]);
 
     return {

@@ -1,17 +1,17 @@
-import { css } from '@emotion/react';
-import styled from '@emotion/styled';
-import EditIcon from '@mui/icons-material/Edit';
-import { Badge, Button, Card, CardActions, CardContent, Grid, IconButton, Typography } from '@mui/material';
-import { format } from 'date-fns';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import useOnScreen from '../../hooks/useOnScreen';
-import useTicketContext from '../../hooks/useTicketContext';
-import EditDialog from './EditDialog';
-import SpecialStamp from './SpecialStamp';
-import UseDetailDialog from './UseDetailDialog';
-import UseDialog from './UseDialog';
-import { ITicket, TicketStatus } from '../../types/ticket';
-import { IUserRelation, RelationKind } from '../../types/user_relation';
+import { css } from "@emotion/react";
+import styled from "@emotion/styled";
+import EditIcon from "@mui/icons-material/Edit";
+import { Badge, Button, Card, CardActions, CardContent, Grid, IconButton, Typography } from "@mui/material";
+import { format } from "date-fns";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import useOnScreen from "../../hooks/useOnScreen";
+import useTicketContext from "../../hooks/useTicketContext";
+import type { ITicket, TicketStatus } from "../../types/ticket";
+import type { IUserRelation, RelationKind } from "../../types/user_relation";
+import EditDialog from "./EditDialog";
+import SpecialStamp from "./SpecialStamp";
+import UseDetailDialog from "./UseDetailDialog";
+import UseDialog from "./UseDialog";
 
 interface TicketProps {
     ticket: ITicket;
@@ -26,18 +26,18 @@ const Ticket = ({ ticket, relationKind, currentUserRelation }: TicketProps) => {
     const { readTicket } = useTicketContext();
 
     const ref = useRef(null);
-    const observeVisibility = relationKind === 'Receiving' && ticket.status !== 'Read';
+    const observeVisibility = relationKind === "Receiving" && ticket.status !== "Read";
     const { isVisible } = useOnScreen(ref, observeVisibility);
     const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
     const [prevStatus, setPrevStatus] = useState<TicketStatus | null>(null);
 
     useEffect(() => {
-        if (relationKind === 'Giving') return;
+        if (relationKind === "Giving") return;
         if (isVisible) {
             setTimer(
                 setTimeout(async () => {
                     setPrevStatus(ticket.status);
-                    await readTicket(ticket).catch(_ => {});
+                    await readTicket(ticket).catch((_) => {});
                 }, 3000),
             );
         }
@@ -49,28 +49,28 @@ const Ticket = ({ ticket, relationKind, currentUserRelation }: TicketProps) => {
 
     const getStatusBadge = useMemo(() => {
         const status = prevStatus ? prevStatus : ticket.status;
-        if (status === 'Read') return <></>;
+        if (status === "Read") return <></>;
 
         let text;
-        if (status === 'Unread') {
-            text = 'NEW!!';
-        } else if (status === 'Edited') {
-            text = 'Edited!!';
-        } else if (status === 'Draft') {
-            text = 'Draft';
+        if (status === "Unread") {
+            text = "NEW!!";
+        } else if (status === "Edited") {
+            text = "Edited!!";
+        } else if (status === "Draft") {
+            text = "Draft";
         }
-        return <Badge className="badge" color="primary" sx={prevStatus ? { opacity: 0.45, transition: '0.5s', zIndex: 100 } : {}} badgeContent={text} />;
+        return <Badge className="badge" color="primary" sx={prevStatus ? { opacity: 0.45, transition: "0.5s", zIndex: 100 } : {}} badgeContent={text} />;
     }, [prevStatus, ticket.status]);
 
     return (
         <StyledGrid item xs={12} sm={6} md={4} status={ticket.status}>
-            {relationKind === 'Giving' && ticket.status === 'Draft' && getStatusBadge}
-            {relationKind === 'Receiving' && ticket.status !== 'Draft' && getStatusBadge}
+            {relationKind === "Giving" && ticket.status === "Draft" && getStatusBadge}
+            {relationKind === "Receiving" && ticket.status !== "Draft" && getStatusBadge}
             <Card className="card">
                 <CardContent>
                     <div className="relative-div">
-                        <Typography className="ticket-date">{format(new Date(ticket.gift_date), 'yyyy-MM-dd E')}</Typography>
-                        {relationKind === 'Giving' && ticket.wish === null && (
+                        <Typography className="ticket-date">{format(new Date(ticket.gift_date), "yyyy-MM-dd E")}</Typography>
+                        {relationKind === "Giving" && ticket.wish === null && (
                             <IconButton className="edit-button" onClick={() => setIsEditDialogOpen(true)}>
                                 <EditIcon />
                             </IconButton>
@@ -78,7 +78,7 @@ const Ticket = ({ ticket, relationKind, currentUserRelation }: TicketProps) => {
                     </div>
                     <Typography className="ticket-description">{ticket.description}</Typography>
                 </CardContent>
-                {relationKind === 'Receiving' && ticket.wish === null && (
+                {relationKind === "Receiving" && ticket.wish === null && (
                     <CardActions ref={ref} className="use-button">
                         <Button variant="contained" onClick={() => setIsUseDialogOpen(true)}>
                             このチケットを使う
@@ -125,7 +125,7 @@ const Ticket = ({ ticket, relationKind, currentUserRelation }: TicketProps) => {
 
 const StyledGrid = styled(Grid)((props: { status: string }) => {
     const draftCardBGC =
-        props.status === 'Draft'
+        props.status === "Draft"
             ? css`
                   background-color: rgb(245, 245, 245);
               `

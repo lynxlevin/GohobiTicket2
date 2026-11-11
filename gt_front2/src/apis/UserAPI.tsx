@@ -1,6 +1,6 @@
-import { AxiosResponse } from 'axios';
-import client from './axios';
-import { IUser } from '../types/user';
+import type { AxiosResponse } from "axios";
+import type { IUser } from "../types/user";
+import client from "./axios";
 
 interface LoginProps {
     email: string;
@@ -8,7 +8,7 @@ interface LoginProps {
 }
 
 export const UserAPI = {
-    BASE_URL: '/api/users',
+    BASE_URL: "/api/users",
 
     login: async (data: LoginProps) => {
         const url = `${UserAPI.BASE_URL}/login`;

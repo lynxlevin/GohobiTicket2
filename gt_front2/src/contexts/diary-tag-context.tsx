@@ -1,5 +1,5 @@
-import { createContext, ReactNode, useState } from 'react';
-import { IDiaryTag } from '../types/diary';
+import { createContext, type ReactNode, useState } from "react";
+import type { IDiaryTag } from "../types/diary";
 
 interface DiaryTagContextType {
     diaryTags: IDiaryTag[] | undefined;

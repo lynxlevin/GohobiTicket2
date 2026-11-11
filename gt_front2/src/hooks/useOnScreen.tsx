@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useMemo, useState } from 'react';
+import { type RefObject, useEffect, useMemo, useState } from "react";
 
 const useOnScreen = (ref: RefObject<HTMLElement>, observeVisibility: boolean) => {
     const [isVisible, setIsVisible] = useState(false);

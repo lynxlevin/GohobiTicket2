@@ -1,28 +1,28 @@
-import styled from '@emotion/styled';
-import AddIcon from '@mui/icons-material/Add';
-import RedeemIcon from '@mui/icons-material/Redeem';
-import KeyboardDoubleArrowUpIcon from '@mui/icons-material/KeyboardDoubleArrowUp';
-import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
-import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
-import { CardMedia, CircularProgress, Container, Dialog, Grid, IconButton, MenuItem, Paper, Select, Stack, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
-import BottomNav from '../../components/BottomNav';
-import useTicketContext from '../../hooks/useTicketContext';
-import Ticket from './Ticket';
-import CommonAppBar from '../../components/CommonAppBar';
-import { RelationKind } from '../../types/user_relation';
-import UseTicketDialog from './UseTicketDialog';
-import CreateTicketDialog from './CreateTicketDialog';
-import { addMonths, format, parse, subMonths } from 'date-fns';
-import useYearMonthContext from '../../hooks/useYearMonthContext';
-import useCurrentUserRelationContext from '../../hooks/useCurrentUserRelationContext';
-import useCurrentUserContext from '../../hooks/useCurrentUserContext';
+import styled from "@emotion/styled";
+import AddIcon from "@mui/icons-material/Add";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import KeyboardDoubleArrowUpIcon from "@mui/icons-material/KeyboardDoubleArrowUp";
+import RedeemIcon from "@mui/icons-material/Redeem";
+import { CardMedia, CircularProgress, Container, Dialog, Grid, IconButton, MenuItem, Paper, Select, Stack, Typography } from "@mui/material";
+import { addMonths, format, parse, subMonths } from "date-fns";
+import { useEffect, useMemo, useState } from "react";
+import BottomNav from "../../components/BottomNav";
+import CommonAppBar from "../../components/CommonAppBar";
+import useCurrentUserContext from "../../hooks/useCurrentUserContext";
+import useCurrentUserRelationContext from "../../hooks/useCurrentUserRelationContext";
+import useTicketContext from "../../hooks/useTicketContext";
+import useYearMonthContext from "../../hooks/useYearMonthContext";
+import type { RelationKind } from "../../types/user_relation";
+import CreateTicketDialog from "./CreateTicketDialog";
+import Ticket from "./Ticket";
+import UseTicketDialog from "./UseTicketDialog";
 
 interface TicketsProps {
     relationKind: RelationKind;
 }
 
-type DialogType = 'TicketImage' | 'GiveTicket' | 'UseTicket';
+type DialogType = "TicketImage" | "GiveTicket" | "UseTicket";
 
 // Copied template from https://github.com/mui/material-ui/tree/v5.15.2/docs/data/material/getting-started/templates/album
 const Tickets = ({ relationKind }: TicketsProps) => {
@@ -33,12 +33,12 @@ const Tickets = ({ relationKind }: TicketsProps) => {
     const { currentUserRelation } = useCurrentUserRelationContext();
     const { userRelations } = useCurrentUserContext();
 
-    const imageFile = relationKind === 'Receiving' ? currentUserRelation.receiving_ticket_img : currentUserRelation.giving_ticket_img;
+    const imageFile = relationKind === "Receiving" ? currentUserRelation.receiving_ticket_img : currentUserRelation.giving_ticket_img;
 
     const ticketImage = () => {
         if (imageFile === null)
             return (
-                <Paper sx={{ py: '4px', px: '8px', color: '#565656', background: '#ffeaea', border: 'dashed 1px #ffc3c3', boxShadow: '0 0 0 2px #ffeaea' }}>
+                <Paper sx={{ py: "4px", px: "8px", color: "#565656", background: "#ffeaea", border: "dashed 1px #ffc3c3", boxShadow: "0 0 0 2px #ffeaea" }}>
                     <Typography fontSize="10px">
                         Thank you
                         <br />
@@ -49,48 +49,48 @@ const Tickets = ({ relationKind }: TicketsProps) => {
 
         return (
             <CardMedia
-                onClick={() => setOpenedDialog('TicketImage')}
-                sx={{ backgroundSize: 'contain', maxHeight: '50px', maxWidth: '120px', width: 'auto' }}
+                onClick={() => setOpenedDialog("TicketImage")}
+                sx={{ backgroundSize: "contain", maxHeight: "50px", maxWidth: "120px", width: "auto" }}
                 component="img"
                 image={`/ticket_images/${imageFile}`}
             />
         );
     };
 
-    const tickets = relationKind === 'Receiving' ? receivingTicketsByMonth : givingTicketsByMonth;
+    const tickets = relationKind === "Receiving" ? receivingTicketsByMonth : givingTicketsByMonth;
 
     const tabYearMonth = useMemo(() => {
-        return getTabYearMonths(relationKind === 'Giving' ? 'GivingTicket' : 'ReceivingTicket', currentUserRelation);
+        return getTabYearMonths(relationKind === "Giving" ? "GivingTicket" : "ReceivingTicket", currentUserRelation);
     }, [currentUserRelation, getTabYearMonths, relationKind]);
     const firstDate = useMemo(() => {
-        return getFirstDate(relationKind === 'Giving' ? 'GivingTicket' : 'ReceivingTicket', currentUserRelation);
+        return getFirstDate(relationKind === "Giving" ? "GivingTicket" : "ReceivingTicket", currentUserRelation);
     }, [currentUserRelation, getFirstDate, relationKind]);
 
     const getDialog = () => {
         switch (openedDialog) {
-            case 'TicketImage':
+            case "TicketImage":
                 return (
                     <Dialog open={true} onClose={() => setOpenedDialog(undefined)} fullWidth>
-                        <CardMedia sx={{ backgroundSize: 'contain' }} component="img" image={`/ticket_images/${imageFile}`} />
+                        <CardMedia sx={{ backgroundSize: "contain" }} component="img" image={`/ticket_images/${imageFile}`} />
                     </Dialog>
                 );
-            case 'GiveTicket':
+            case "GiveTicket":
                 return <CreateTicketDialog onClose={() => setOpenedDialog(undefined)} />;
-            case 'UseTicket':
+            case "UseTicket":
                 return <UseTicketDialog onClose={() => setOpenedDialog(undefined)} currentUserRelation={currentUserRelation} />;
         }
     };
 
     useEffect(() => {
-        if (!tabYearMonth.includes(yearMonth)) setYearMonth(format(firstDate, 'yyyyMM'));
+        if (!tabYearMonth.includes(yearMonth)) setYearMonth(format(firstDate, "yyyyMM"));
     }, [firstDate, setYearMonth, tabYearMonth, yearMonth]);
     useEffect(() => {
         switch (relationKind) {
-            case 'Receiving':
+            case "Receiving":
                 if (receivingTicketsByMonth !== undefined && receivingTicketsByMonth[yearMonth] !== undefined) return;
                 getReceivingTicketsByMonth(currentUserRelation.id, yearMonth);
                 return;
-            case 'Giving':
+            case "Giving":
                 if (givingTicketsByMonth !== undefined && givingTicketsByMonth[yearMonth] !== undefined) return;
                 getGivingTicketsByMonth(currentUserRelation.id, yearMonth);
                 return;
@@ -105,17 +105,17 @@ const Tickets = ({ relationKind }: TicketsProps) => {
                 <Container maxWidth="sm" sx={{ py: 8 }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" height="40px">
                         <Typography variant="body1" color="text.primary" textAlign="left" fontWeight="bold">
-                            {currentUserRelation.related_username}に{relationKind === 'Receiving' ? 'もらった' : 'あげる'}
+                            {currentUserRelation.related_username}に{relationKind === "Receiving" ? "もらった" : "あげる"}
                             チケット
                         </Typography>
                         <Stack direction="row">
-                            {relationKind === 'Giving' && (
-                                <IconButton onClick={() => setOpenedDialog('GiveTicket')}>
+                            {relationKind === "Giving" && (
+                                <IconButton onClick={() => setOpenedDialog("GiveTicket")}>
                                     <AddIcon />
                                 </IconButton>
                             )}
-                            {relationKind === 'Receiving' && (
-                                <IconButton onClick={() => setOpenedDialog('UseTicket')}>
+                            {relationKind === "Receiving" && (
+                                <IconButton onClick={() => setOpenedDialog("UseTicket")}>
                                     <RedeemIcon />
                                 </IconButton>
                             )}
@@ -124,22 +124,22 @@ const Tickets = ({ relationKind }: TicketsProps) => {
                     <Stack direction="row" justifyContent="center" alignItems="center">
                         <IconButton
                             onClick={() => {
-                                yearMonth !== format(firstDate, 'yyyyMM') &&
-                                    setYearMonth(format(subMonths(parse(yearMonth, 'yyyyMM', new Date()), 1), 'yyyyMM'));
+                                yearMonth !== format(firstDate, "yyyyMM") &&
+                                    setYearMonth(format(subMonths(parse(yearMonth, "yyyyMM", new Date()), 1), "yyyyMM"));
                             }}
-                            disabled={yearMonth === format(firstDate, 'yyyyMM')}
+                            disabled={yearMonth === format(firstDate, "yyyyMM")}
                             sx={{ marginRight: 5 }}
                         >
                             <KeyboardArrowLeftIcon />
                         </IconButton>
-                        <Select value={yearMonth} onChange={event => setYearMonth(event.target.value)} variant="standard">
-                            {tabYearMonth.map(yearMonth => {
+                        <Select value={yearMonth} onChange={(event) => setYearMonth(event.target.value)} variant="standard">
+                            {tabYearMonth.map((yearMonth) => {
                                 return <MenuItem key={yearMonth} value={yearMonth}>{`${yearMonth.slice(0, 4)}/${yearMonth.slice(4, 6)}`}</MenuItem>;
                             })}
                         </Select>
                         <IconButton
                             onClick={() => {
-                                yearMonth !== thisMonth && setYearMonth(format(addMonths(parse(yearMonth, 'yyyyMM', new Date()), 1), 'yyyyMM'));
+                                yearMonth !== thisMonth && setYearMonth(format(addMonths(parse(yearMonth, "yyyyMM", new Date()), 1), "yyyyMM"));
                             }}
                             disabled={yearMonth === thisMonth}
                             sx={{ marginLeft: 5 }}
@@ -151,12 +151,12 @@ const Tickets = ({ relationKind }: TicketsProps) => {
                         <CircularProgress />
                     ) : (
                         <Grid container spacing={2}>
-                            {tickets[yearMonth].map(ticket => (
+                            {tickets[yearMonth].map((ticket) => (
                                 <Ticket key={ticket.id} ticket={ticket} relationKind={relationKind} currentUserRelation={currentUserRelation} />
                             ))}
                         </Grid>
                     )}
-                    <ToTopButton onClick={() => window.scroll({ top: 0, behavior: 'smooth' })}>
+                    <ToTopButton onClick={() => window.scroll({ top: 0, behavior: "smooth" })}>
                         <KeyboardDoubleArrowUpIcon />
                     </ToTopButton>
                     {openedDialog && getDialog()}

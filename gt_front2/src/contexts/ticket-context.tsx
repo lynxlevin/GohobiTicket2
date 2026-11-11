@@ -1,5 +1,6 @@
-import { createContext, ReactNode, useState } from 'react';
-import { ITicketsForMonth } from '../types/ticket';
+import { createContext, type ReactNode, useState } from "react";
+import type { ITicketsForMonth } from "../types/ticket";
+
 interface TicketContextType {
     receivingTicketsByMonth: ITicketsForMonth | undefined;
     givingTicketsByMonth: ITicketsForMonth | undefined;

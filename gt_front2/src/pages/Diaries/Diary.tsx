@@ -1,13 +1,13 @@
-import styled from '@emotion/styled';
-import EditIcon from '@mui/icons-material/Edit';
-import { Badge, Box, Card, CardContent, Chip, Grid, IconButton, Typography } from '@mui/material';
-import { format } from 'date-fns';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import EditDiaryDialog from './EditDiaryDialog';
-import MoonPhase from './MoonPhase';
-import useOnScreen from '../../hooks/useOnScreen';
-import useDiaryContext from '../../hooks/useDiaryContext';
-import { DiaryStatus, IDiary } from '../../types/diary';
+import styled from "@emotion/styled";
+import EditIcon from "@mui/icons-material/Edit";
+import { Badge, Box, Card, CardContent, Chip, Grid, IconButton, Typography } from "@mui/material";
+import { format } from "date-fns";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import useDiaryContext from "../../hooks/useDiaryContext";
+import useOnScreen from "../../hooks/useOnScreen";
+import type { DiaryStatus, IDiary } from "../../types/diary";
+import EditDiaryDialog from "./EditDiaryDialog";
+import MoonPhase from "./MoonPhase";
 
 interface DiaryProps {
     diary: IDiary;
@@ -20,7 +20,7 @@ const Diary = ({ diary, firstUnreadDiaryRef }: DiaryProps) => {
     const { readDiary } = useDiaryContext();
 
     const ref = useRef(null);
-    const observeVisibility = diary.status !== 'Read';
+    const observeVisibility = diary.status !== "Read";
     const { isVisible } = useOnScreen(ref, observeVisibility);
     const [prevStatus, setPrevStatus] = useState<DiaryStatus | null>(null);
     const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
@@ -32,7 +32,7 @@ const Diary = ({ diary, firstUnreadDiaryRef }: DiaryProps) => {
             setTimer(
                 setTimeout(async () => {
                     setPrevStatus(diary.status);
-                    readDiary(diary).catch(_ => {});
+                    readDiary(diary).catch((_) => {});
                 }, 3000),
             );
         }
@@ -44,31 +44,31 @@ const Diary = ({ diary, firstUnreadDiaryRef }: DiaryProps) => {
 
     const getStatusBadge = useMemo(() => {
         const status = prevStatus ? prevStatus : diary.status;
-        if (status === 'Read') return <></>;
+        if (status === "Read") return <></>;
 
         let text;
-        if (status === 'Unread') {
-            text = 'NEW!!';
-        } else if (status === 'Edited') {
-            text = 'Edited!!';
+        if (status === "Unread") {
+            text = "NEW!!";
+        } else if (status === "Edited") {
+            text = "Edited!!";
         }
-        return <Badge className="badge" color="primary" sx={prevStatus ? { opacity: 0.45, transition: '0.5s', zIndex: 100 } : {}} badgeContent={text} />;
+        return <Badge className="badge" color="primary" sx={prevStatus ? { opacity: 0.45, transition: "0.5s", zIndex: 100 } : {}} badgeContent={text} />;
     }, [prevStatus, diary.status]);
 
     return (
         <StyledGrid item xs={12} sm={6} md={4} ref={firstUnreadDiaryRef}>
-            {diary.status !== 'Read' && getStatusBadge}
+            {diary.status !== "Read" && getStatusBadge}
             <Card className="card">
                 <CardContent>
                     <MoonPhase date={date} />
                     <div className="relative-div">
-                        <Typography className="diary-date">{format(date, 'yyyy-MM-dd E')}</Typography>
+                        <Typography className="diary-date">{format(date, "yyyy-MM-dd E")}</Typography>
                         <IconButton className="edit-button" onClick={() => setIsEditDiaryDialogOpen(true)}>
                             <EditIcon />
                         </IconButton>
                     </div>
                     <Box className="tags-div">
-                        {diary.tags.map(tag => (
+                        {diary.tags.map((tag) => (
                             <Chip key={tag.id} label={tag.text} />
                         ))}
                     </Box>

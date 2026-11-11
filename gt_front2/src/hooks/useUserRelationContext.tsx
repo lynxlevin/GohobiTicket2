@@ -1,7 +1,7 @@
-import { useCallback, useContext } from 'react';
-import { UserRelationContext } from '../contexts/user-relation-context';
-import { UserRelationAPI } from '../apis/UserRelationAPI';
-import useGlobalErrorContext from './useGlobalErrorContext';
+import { useCallback, useContext } from "react";
+import { UserRelationAPI } from "../apis/UserRelationAPI";
+import { UserRelationContext } from "../contexts/user-relation-context";
+import useGlobalErrorContext from "./useGlobalErrorContext";
 
 const useUserRelationContext = () => {
     const userRelationContext = useContext(UserRelationContext);
@@ -11,7 +11,7 @@ const useUserRelationContext = () => {
 
     const getUserRelations = () => {
         UserRelationAPI.list()
-            .then(res => {
+            .then((res) => {
                 userRelationContext.setUserRelations(res.data.user_relations);
             })
             .catch(handleAPIError);

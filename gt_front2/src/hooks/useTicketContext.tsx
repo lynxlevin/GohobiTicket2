@@ -1,10 +1,10 @@
-import { useCallback, useContext } from 'react';
-import { CreateTicketRequest, TicketAPI } from '../apis/TicketAPI';
-import { TicketContext } from '../contexts/ticket-context';
-import { endOfMonth, format, parse, startOfMonth } from 'date-fns';
-import { ITicket, IWish } from '../types/ticket';
-import { WishContext } from '../contexts/wish-context';
-import useGlobalErrorContext from './useGlobalErrorContext';
+import { endOfMonth, format, parse, startOfMonth } from "date-fns";
+import { useCallback, useContext } from "react";
+import { type CreateTicketRequest, TicketAPI } from "../apis/TicketAPI";
+import { TicketContext } from "../contexts/ticket-context";
+import { WishContext } from "../contexts/wish-context";
+import type { ITicket, IWish } from "../types/ticket";
+import useGlobalErrorContext from "./useGlobalErrorContext";
 
 const useTicketContext = () => {
     const ticketContext = useContext(TicketContext);
@@ -16,10 +16,10 @@ const useTicketContext = () => {
 
     const getReceivingTicketsByMonth = useCallback(
         async (userRelationId: number, yearMonth: string) => {
-            const firstOfMonth = startOfMonth(parse(yearMonth, 'yyyyMM', new Date()));
+            const firstOfMonth = startOfMonth(parse(yearMonth, "yyyyMM", new Date()));
             TicketAPI.list({ userRelationId, isGiving: false, giftDateGte: firstOfMonth, giftDateLte: endOfMonth(firstOfMonth) })
                 .then(({ data: { tickets } }) => {
-                    ticketContext.setReceivingTicketsByMonth(prev => {
+                    ticketContext.setReceivingTicketsByMonth((prev) => {
                         const toBe = { ...prev };
                         toBe[yearMonth] = tickets;
                         return toBe;
@@ -32,10 +32,10 @@ const useTicketContext = () => {
     );
     const getGivingTicketsByMonth = useCallback(
         async (userRelationId: number, yearMonth: string) => {
-            const firstOfMonth = startOfMonth(parse(yearMonth, 'yyyyMM', new Date()));
+            const firstOfMonth = startOfMonth(parse(yearMonth, "yyyyMM", new Date()));
             TicketAPI.list({ userRelationId, isGiving: true, giftDateGte: firstOfMonth, giftDateLte: endOfMonth(firstOfMonth) })
                 .then(({ data: { tickets } }) => {
-                    ticketContext.setGivingTicketsByMonth(prev => {
+                    ticketContext.setGivingTicketsByMonth((prev) => {
                         const toBe = { ...prev };
                         toBe[yearMonth] = tickets;
                         return toBe;
@@ -50,8 +50,8 @@ const useTicketContext = () => {
     const createTicket = async (data: CreateTicketRequest) => {
         TicketAPI.create(data)
             .then(({ data: { ticket } }) => {
-                const yearMonth = format(new Date(ticket.gift_date), 'yyyyMM');
-                ticketContext.setGivingTicketsByMonth(prev => {
+                const yearMonth = format(new Date(ticket.gift_date), "yyyyMM");
+                ticketContext.setGivingTicketsByMonth((prev) => {
                     const toBe = { ...prev };
                     if (toBe[yearMonth] === undefined) {
                         toBe[yearMonth] = [ticket];
@@ -73,10 +73,10 @@ const useTicketContext = () => {
         };
         await TicketAPI.update(ticket.id, payload)
             .then(({ data: { ticket } }) => {
-                ticketContext.setGivingTicketsByMonth(prev => {
-                    const yearMonth = format(new Date(ticket.gift_date), 'yyyyMM');
+                ticketContext.setGivingTicketsByMonth((prev) => {
+                    const yearMonth = format(new Date(ticket.gift_date), "yyyyMM");
                     const toBe = { ...prev };
-                    toBe[yearMonth][toBe[yearMonth].findIndex(p => p.id === ticket.id)] = ticket;
+                    toBe[yearMonth][toBe[yearMonth].findIndex((p) => p.id === ticket.id)] = ticket;
                     return toBe;
                 });
             })
@@ -84,12 +84,12 @@ const useTicketContext = () => {
     };
 
     const deleteTicket = async (ticket: ITicket) => {
-        const originalYearMonth = format(new Date(ticket.gift_date), 'yyyyMM');
+        const originalYearMonth = format(new Date(ticket.gift_date), "yyyyMM");
         await TicketAPI.delete(ticket.id)
-            .then(_ => {
-                ticketContext.setGivingTicketsByMonth(prev => {
+            .then((_) => {
+                ticketContext.setGivingTicketsByMonth((prev) => {
                     const toBe = { ...prev };
-                    toBe[originalYearMonth] = toBe[originalYearMonth].filter(t => t.id !== ticket.id);
+                    toBe[originalYearMonth] = toBe[originalYearMonth].filter((t) => t.id !== ticket.id);
                     return toBe;
                 });
             })
@@ -102,16 +102,16 @@ const useTicketContext = () => {
         };
         const webPushResult = await TicketAPI.use(ticketId, payload)
             .then(({ data: { ticket, web_push_result } }) => {
-                ticketContext.setReceivingTicketsByMonth(prev => {
-                    const yearMonth = format(new Date(ticket.gift_date), 'yyyyMM');
+                ticketContext.setReceivingTicketsByMonth((prev) => {
+                    const yearMonth = format(new Date(ticket.gift_date), "yyyyMM");
                     if (prev === undefined || prev[yearMonth] === undefined) return prev;
                     const toBe = { ...prev };
-                    toBe[yearMonth][toBe[yearMonth].findIndex(p => p.id === ticket.id)] = ticket;
+                    toBe[yearMonth][toBe[yearMonth].findIndex((p) => p.id === ticket.id)] = ticket;
                     return toBe;
                 });
                 if (wishContext.wishes !== undefined) {
-                    wishContext.setWishes(prev => {
-                        return [{ ...ticket.wish, reactions: '', has_replies: false, ticket: { ...ticket } } as IWish, ...prev!];
+                    wishContext.setWishes((prev) => {
+                        return [{ ...ticket.wish, reactions: "", has_replies: false, ticket: { ...ticket } } as IWish, ...prev!];
                     });
                 }
                 return web_push_result;
@@ -124,10 +124,10 @@ const useTicketContext = () => {
     const readTicket = async (ticket: ITicket) => {
         await TicketAPI.read(ticket.id)
             .then(() => {
-                ticketContext.setReceivingTicketsByMonth(prev => {
-                    const yearMonth = format(new Date(ticket.gift_date), 'yyyyMM');
+                ticketContext.setReceivingTicketsByMonth((prev) => {
+                    const yearMonth = format(new Date(ticket.gift_date), "yyyyMM");
                     // Intentionally not triggering re-render.
-                    prev![yearMonth][prev![yearMonth].findIndex(p => p.id === ticket.id)].status = 'Read';
+                    prev![yearMonth][prev![yearMonth].findIndex((p) => p.id === ticket.id)].status = "Read";
                     return prev;
                 });
             })

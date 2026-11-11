@@ -1,5 +1,5 @@
-import { createContext, Dispatch, ReactNode, SetStateAction, useState } from 'react';
-import { IDiariesForMonth } from '../types/diary';
+import { createContext, type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import type { IDiariesForMonth } from "../types/diary";
 
 interface DiaryContextType {
     diariesByMonth: IDiariesForMonth | undefined;

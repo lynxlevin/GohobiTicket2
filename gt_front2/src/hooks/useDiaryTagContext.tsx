@@ -1,7 +1,7 @@
-import { useCallback, useContext } from 'react';
-import { BulkUpdateDiaryTagRequest, DiaryTagAPI } from '../apis/DiaryTagAPI';
-import { DiaryTagContext } from '../contexts/diary-tag-context';
-import useGlobalErrorContext from './useGlobalErrorContext';
+import { useCallback, useContext } from "react";
+import { type BulkUpdateDiaryTagRequest, DiaryTagAPI } from "../apis/DiaryTagAPI";
+import { DiaryTagContext } from "../contexts/diary-tag-context";
+import useGlobalErrorContext from "./useGlobalErrorContext";
 
 const useDiaryTagContext = () => {
     const diaryTagContext = useContext(DiaryTagContext);
@@ -11,7 +11,7 @@ const useDiaryTagContext = () => {
 
     const getDiaryTags = async (userRelationId: number) => {
         const diaryTags = await DiaryTagAPI.list(userRelationId)
-            .then(res => {
+            .then((res) => {
                 const diaryTags = res.data.diary_tags;
                 diaryTagContext.setDiaryTags(diaryTags);
                 return diaryTags;
@@ -22,7 +22,7 @@ const useDiaryTagContext = () => {
 
     const bulkUpdateDiaryTags = async (data: BulkUpdateDiaryTagRequest) => {
         const diaryTags = await DiaryTagAPI.bulkUpdate(data)
-            .then(res => {
+            .then((res) => {
                 const diaryTags = res.data.diary_tags;
                 diaryTagContext.setDiaryTags(diaryTags);
                 return diaryTags;
@@ -33,8 +33,8 @@ const useDiaryTagContext = () => {
 
     const deleteDiaryTag = async (diaryTagId: string) => {
         await DiaryTagAPI.delete(diaryTagId)
-            .then(_ => {
-                diaryTagContext.setDiaryTags(prev => prev!.filter(diaryTag => diaryTag.id !== diaryTagId));
+            .then((_) => {
+                diaryTagContext.setDiaryTags((prev) => prev!.filter((diaryTag) => diaryTag.id !== diaryTagId));
             })
             .catch(handleAPIErrorThrowing);
     };

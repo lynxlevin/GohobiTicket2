@@ -1,16 +1,16 @@
-import { Button, Checkbox, CircularProgress, Dialog, DialogActions, DialogContent, FormControlLabel, FormGroup, Stack, TextField } from '@mui/material';
-import { MobileDatePicker } from '@mui/x-date-pickers';
-import { format, parse } from 'date-fns';
-import { ChangeEvent, useCallback, useEffect, useState } from 'react';
-import { CreateTicketRequest } from '../../apis/TicketAPI';
-import { UserRelationAPI } from '../../apis/UserRelationAPI';
-import useTicketContext from '../../hooks/useTicketContext';
-import usePagePath from '../../hooks/usePagePath';
-import useLocalStorage from '../../hooks/useLocalStorage';
+import { Button, Checkbox, CircularProgress, Dialog, DialogActions, DialogContent, FormControlLabel, FormGroup, Stack, TextField } from "@mui/material";
+import { MobileDatePicker } from "@mui/x-date-pickers";
+import { format, parse } from "date-fns";
+import { type ChangeEvent, useCallback, useEffect, useState } from "react";
+import type { CreateTicketRequest } from "../../apis/TicketAPI";
+import { UserRelationAPI } from "../../apis/UserRelationAPI";
+import useLocalStorage from "../../hooks/useLocalStorage";
+import usePagePath from "../../hooks/usePagePath";
+import useTicketContext from "../../hooks/useTicketContext";
 
 const CreateTicketDialog = ({ onClose }: { onClose: () => void }) => {
     const [giftDate, setGiftDate] = useState<Date>(new Date());
-    const [description, setDescription] = useState('');
+    const [description, setDescription] = useState("");
     const [isSpecial, setIsSpecial] = useState(false);
     const [isSpecialTicketAvailable, setIsSpecialTicketAvailable] = useState(false);
     const [isDraft, setIsDraft] = useState(false);
@@ -21,23 +21,23 @@ const CreateTicketDialog = ({ onClose }: { onClose: () => void }) => {
 
     const handleSubmit = async () => {
         const data: CreateTicketRequest = {
-            gift_date: format(giftDate, 'yyyy-MM-dd'),
+            gift_date: format(giftDate, "yyyy-MM-dd"),
             description,
             is_special: isSpecial,
             is_draft: isDraft,
             user_relation_id: userRelationId!,
         };
         createTicket(data)
-            .then(_ => {
+            .then((_) => {
                 resetDraft();
                 onClose();
             })
-            .catch(_ => {});
+            .catch((_) => {});
     };
 
     const resetDraft = () => {
         setGiftDate(new Date());
-        setDescription('');
+        setDescription("");
         setIsSpecial(false);
         setIsDraft(false);
         resetCreateTicketDraft();
@@ -60,13 +60,13 @@ const CreateTicketDialog = ({ onClose }: { onClose: () => void }) => {
         if (date) {
             checkSpecialTicketAvailability(date);
             setGiftDate(date);
-            setCreateTicketDraft({ ...createTicketDraft, giftDate: format(date, 'yyyy-MM-dd') });
+            setCreateTicketDraft({ ...createTicketDraft, giftDate: format(date, "yyyy-MM-dd") });
         }
     };
     const onChangeDescription = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = event.target.value;
         setDescription(value);
-        setCreateTicketDraft({ ...createTicketDraft, description: value, giftDate: format(giftDate, 'yyyy-MM-dd') });
+        setCreateTicketDraft({ ...createTicketDraft, description: value, giftDate: format(giftDate, "yyyy-MM-dd") });
     };
     const onChangeIsSpecial = (event: ChangeEvent<HTMLInputElement>) => {
         const checked = event.target.checked;
@@ -82,7 +82,7 @@ const CreateTicketDialog = ({ onClose }: { onClose: () => void }) => {
     }, [checkSpecialTicketAvailability]);
     useEffect(() => {
         if (createTicketDraft?.giftDate === undefined) return;
-        setGiftDate(parse(createTicketDraft.giftDate, 'yyyy-MM-dd', new Date()));
+        setGiftDate(parse(createTicketDraft.giftDate, "yyyy-MM-dd", new Date()));
     }, [createTicketDraft?.giftDate]);
     useEffect(() => {
         if (createTicketDraft?.description === undefined) return;
@@ -117,14 +117,14 @@ const CreateTicketDialog = ({ onClose }: { onClose: () => void }) => {
                                 disabled={!isSpecialTicketAvailable}
                                 label="特別チケットにする"
                                 control={<Checkbox checked={isSpecial} onChange={onChangeIsSpecial} />}
-                                sx={{ mr: 'auto' }}
+                                sx={{ mr: "auto" }}
                             />
-                            <FormControlLabel label="下書きにする" control={<Checkbox checked={isDraft} onChange={onChangeIsDraft} />} sx={{ mr: 'auto' }} />
+                            <FormControlLabel label="下書きにする" control={<Checkbox checked={isDraft} onChange={onChangeIsDraft} />} sx={{ mr: "auto" }} />
                         </FormGroup>
                     </DialogContent>
-                    <DialogActions sx={{ justifyContent: 'center', mt: -2, pb: 2 }}>
-                        <Button variant={isDraft ? 'outlined' : 'contained'} onClick={handleSubmit} sx={isDraft ? { color: 'primary.dark' } : {}}>
-                            {isDraft ? '下書き保存' : 'チケット付与'}
+                    <DialogActions sx={{ justifyContent: "center", mt: -2, pb: 2 }}>
+                        <Button variant={isDraft ? "outlined" : "contained"} onClick={handleSubmit} sx={isDraft ? { color: "primary.dark" } : {}}>
+                            {isDraft ? "下書き保存" : "チケット付与"}
                         </Button>
                     </DialogActions>
                 </Dialog>

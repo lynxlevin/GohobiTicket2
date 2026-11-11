@@ -1,6 +1,6 @@
-import { createContext } from 'react';
-import { IUserRelation } from '../types/user_relation';
-import { IUser } from '../types/user';
+import { createContext } from "react";
+import type { IUser } from "../types/user";
+import type { IUserRelation } from "../types/user_relation";
 
 interface CurrentUserContextType {
     me: IUser;

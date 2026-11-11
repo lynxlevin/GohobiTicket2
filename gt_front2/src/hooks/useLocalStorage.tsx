@@ -1,5 +1,5 @@
-import { useContext, useEffect } from 'react';
-import { LocalStorageContext } from '../contexts/local-storage-context';
+import { useContext, useEffect } from "react";
+import { LocalStorageContext } from "../contexts/local-storage-context";
 
 export interface CreateTicketDraft {
     giftDate?: string;
@@ -13,8 +13,8 @@ export interface CreateDiaryDraft {
 }
 
 const LOCAL_STORAGE_KEYS = {
-    createTicketDraft: 'createTicketDraft',
-    createDiaryDraft: 'createDiaryDraft',
+    createTicketDraft: "createTicketDraft",
+    createDiaryDraft: "createDiaryDraft",
 };
 
 const useLocalStorage = () => {
@@ -41,11 +41,11 @@ const useLocalStorage = () => {
     useEffect(() => {
         if (ctx.createTicketDraft === undefined) {
             const value = localStorage.getItem(LOCAL_STORAGE_KEYS.createTicketDraft);
-            ctx.setCreateTicketDraft(value === '' || value === null ? undefined : (JSON.parse(value) as CreateTicketDraft));
+            ctx.setCreateTicketDraft(value === "" || value === null ? undefined : (JSON.parse(value) as CreateTicketDraft));
         }
         if (ctx.createDiaryDraft === undefined) {
             const value = localStorage.getItem(LOCAL_STORAGE_KEYS.createDiaryDraft);
-            ctx.setCreateDiaryDraft(value === '' || value === null ? undefined : (JSON.parse(value) as CreateDiaryDraft));
+            ctx.setCreateDiaryDraft(value === "" || value === null ? undefined : (JSON.parse(value) as CreateDiaryDraft));
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

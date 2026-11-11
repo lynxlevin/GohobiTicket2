@@ -1,6 +1,6 @@
-import { AxiosResponse } from 'axios';
-import client from './axios';
-import { IDiaryTag } from '../types/diary';
+import type { AxiosResponse } from "axios";
+import type { IDiaryTag } from "../types/diary";
+import client from "./axios";
 
 interface ListDiaryTagResponse {
     diary_tags: IDiaryTag[];
@@ -26,7 +26,7 @@ interface BulkUpdateDiaryTagResponse {
 }
 
 export const DiaryTagAPI = {
-    BASE_URL: '/api/diary_tags/',
+    BASE_URL: "/api/diary_tags/",
 
     list: async (userRelationId: number): Promise<AxiosResponse<ListDiaryTagResponse>> => {
         const url = `${DiaryTagAPI.BASE_URL}?user_relation_id=${userRelationId}`;

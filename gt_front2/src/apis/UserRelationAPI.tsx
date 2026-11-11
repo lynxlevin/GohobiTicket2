@@ -1,8 +1,8 @@
-import { IDiary } from '../types/diary';
-import { ITicket } from '../types/ticket';
-import { IUserRelation } from '../types/user_relation';
-import client from './axios';
-import { AxiosResponse } from 'axios';
+import type { AxiosResponse } from "axios";
+import type { IDiary } from "../types/diary";
+import type { ITicket } from "../types/ticket";
+import type { IUserRelation } from "../types/user_relation";
+import client from "./axios";
 
 interface ListUserRelationResponse {
     user_relations: IUserRelation[];
@@ -22,7 +22,7 @@ interface AvailableTicketsResponse {
 }
 
 export const UserRelationAPI = {
-    BASE_URL: '/api/user_relations/',
+    BASE_URL: "/api/user_relations/",
 
     list: async (): Promise<AxiosResponse<ListUserRelationResponse>> => {
         return await client.get(UserRelationAPI.BASE_URL);

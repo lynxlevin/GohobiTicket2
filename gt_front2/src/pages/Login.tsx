@@ -1,10 +1,10 @@
-import { Alert, Box, Button, Container, CssBaseline, TextField, Typography } from '@mui/material';
-import { useEffect } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
-import useLoginPage from '../hooks/useLoginPage';
-import useUserAPI from '../hooks/useUserAPI';
-import useUserRelationContext from '../hooks/useUserRelationContext';
-import { UserAPI } from '../apis/UserAPI';
+import { Alert, Box, Button, Container, CssBaseline, TextField, Typography } from "@mui/material";
+import { useEffect } from "react";
+import { Navigate, useSearchParams } from "react-router-dom";
+import { UserAPI } from "../apis/UserAPI";
+import useLoginPage from "../hooks/useLoginPage";
+import useUserAPI from "../hooks/useUserAPI";
+import useUserRelationContext from "../hooks/useUserRelationContext";
 
 const Login = () => {
     useUserAPI();
@@ -16,32 +16,32 @@ const Login = () => {
     useEffect(() => {
         if (isLoggedIn !== undefined) return;
         UserAPI.session()
-            .then(_ => {
+            .then((_) => {
                 setIsLoggedIn(true);
                 clearAllCache();
                 getUserRelations();
             })
-            .catch(_ => {
+            .catch((_) => {
                 setIsLoggedIn(false);
             });
     }, [clearAllCache, getUserRelations, isLoggedIn, setIsLoggedIn, userRelations]);
 
     if (isLoggedIn === true && userRelations !== undefined) {
         const firstRelationId = userRelations[0].id;
-        const toQuery = searchParams.get('to');
-        let path = '';
+        const toQuery = searchParams.get("to");
+        let path = "";
         switch (toQuery) {
-            case 'giving_tickets':
+            case "giving_tickets":
                 path = `/user_relations/${firstRelationId}/giving_tickets`;
                 break;
-            case 'receiving_tickets':
+            case "receiving_tickets":
             case null:
                 path = `/user_relations/${firstRelationId}/receiving_tickets`;
                 break;
-            case 'wishes':
+            case "wishes":
                 path = `/user_relations/${firstRelationId}/wishes`;
                 break;
-            case 'diaries':
+            case "diaries":
                 path = `/user_relations/${firstRelationId}/diaries`;
                 break;
         }
@@ -53,9 +53,9 @@ const Login = () => {
             <Box
                 sx={{
                     pt: 8,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
                 }}
             >
                 <Typography component="h1" variant="h5">

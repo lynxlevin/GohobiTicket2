@@ -1,5 +1,5 @@
-import { createContext, ReactNode, useState } from 'react';
-import { IUser } from '../types/user';
+import { createContext, type ReactNode, useState } from "react";
+import type { IUser } from "../types/user";
 
 interface UserContextType {
     me: IUser | undefined;

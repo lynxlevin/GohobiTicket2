@@ -1,6 +1,6 @@
-import { WebPushSubscriptionFromServer } from '../types/web_push';
-import client from './axios';
-import type { AxiosResponse } from 'axios';
+import type { AxiosResponse } from "axios";
+import type { WebPushSubscriptionFromServer } from "../types/web_push";
+import client from "./axios";
 
 interface CreateWebPushSubscriptionProps {
     device_name: string;
@@ -11,7 +11,7 @@ interface CreateWebPushSubscriptionProps {
 }
 
 export const WebPushSubscriptionAPI = {
-    BASE_URL: '/api/web_push_subscription',
+    BASE_URL: "/api/web_push_subscription",
 
     list: async (): Promise<AxiosResponse<WebPushSubscriptionFromServer | null>> => {
         return await client.get(WebPushSubscriptionAPI.BASE_URL);
@@ -23,6 +23,6 @@ export const WebPushSubscriptionAPI = {
         return await client.delete(WebPushSubscriptionAPI.BASE_URL);
     },
     sendWebPush: async (): Promise<AxiosResponse> => {
-        return await client.post(`${WebPushSubscriptionAPI.BASE_URL}/send/`, { type: 'UseTicket' });
+        return await client.post(`${WebPushSubscriptionAPI.BASE_URL}/send/`, { type: "UseTicket" });
     },
 };

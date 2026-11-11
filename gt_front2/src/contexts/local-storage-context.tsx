@@ -1,5 +1,5 @@
-import { createContext, Dispatch, ReactNode, SetStateAction, useState } from 'react';
-import { CreateDiaryDraft, CreateTicketDraft } from '../hooks/useLocalStorage';
+import { createContext, type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import type { CreateDiaryDraft, CreateTicketDraft } from "../hooks/useLocalStorage";
 
 interface LocalStorageContextType {
     createTicketDraft?: CreateTicketDraft;

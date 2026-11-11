@@ -1,22 +1,22 @@
-import styled from '@emotion/styled';
-import { Button, Card, CardActions, CardContent, CircularProgress, Container, Grid, IconButton, Pagination, Stack, Typography } from '@mui/material';
-import { useEffect, useRef, useState } from 'react';
-import BottomNav from '../../components/BottomNav';
-import CommonAppBar from '../../components/CommonAppBar';
-import { format } from 'date-fns';
-import AddReactionOutlinedIcon from '@mui/icons-material/AddReactionOutlined';
-import InfoIcon from '@mui/icons-material/Info';
-import ReplyIcon from '@mui/icons-material/Reply';
-import SpecialStamp from './SpecialStamp';
-import DetailDialog from './DetailDialog';
-import { IWish } from '../../types/ticket';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import ReplyDialog from './ReplyDialog';
-import ReactionsDialog from './ReactionsDialog';
-import useWishContext from '../../hooks/useWishContext';
-import useGlobalErrorContext from '../../hooks/useGlobalErrorContext';
-import useCurrentUserRelationContext from '../../hooks/useCurrentUserRelationContext';
-import useCurrentUserContext from '../../hooks/useCurrentUserContext';
+import styled from "@emotion/styled";
+import AddReactionOutlinedIcon from "@mui/icons-material/AddReactionOutlined";
+import InfoIcon from "@mui/icons-material/Info";
+import ReplyIcon from "@mui/icons-material/Reply";
+import { Button, Card, CardActions, CardContent, CircularProgress, Container, Grid, IconButton, Pagination, Stack, Typography } from "@mui/material";
+import { format } from "date-fns";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import BottomNav from "../../components/BottomNav";
+import CommonAppBar from "../../components/CommonAppBar";
+import useCurrentUserContext from "../../hooks/useCurrentUserContext";
+import useCurrentUserRelationContext from "../../hooks/useCurrentUserRelationContext";
+import useGlobalErrorContext from "../../hooks/useGlobalErrorContext";
+import useWishContext from "../../hooks/useWishContext";
+import type { IWish } from "../../types/ticket";
+import DetailDialog from "./DetailDialog";
+import ReactionsDialog from "./ReactionsDialog";
+import ReplyDialog from "./ReplyDialog";
+import SpecialStamp from "./SpecialStamp";
 
 const Wishes = () => {
     const [focusedWishId, setFocusedWishId] = useState<string | null>(null);
@@ -32,19 +32,19 @@ const Wishes = () => {
         const isValidPageNumber = (pageQuery: number) => {
             if (isNaN(pageQuery) || pageQuery < 1 || !Number.isInteger(pageQuery)) {
                 pushGlobalError({
-                    message: 'URLクエリのpageは自然数にしてください。',
-                    componentName: 'Wishes page',
-                    methodName: 'useEffect',
+                    message: "URLクエリのpageは自然数にしてください。",
+                    componentName: "Wishes page",
+                    methodName: "useEffect",
                 });
                 return false;
             } else {
-                removeGlobalErrors({ componentName: 'Wishes page' });
+                removeGlobalErrors({ componentName: "Wishes page" });
                 return true;
             }
         };
-        const wishId = searchParams.get('wishId');
+        const wishId = searchParams.get("wishId");
         if (focusedWishId !== wishId) setFocusedWishId(wishId);
-        const pageQuery = Number(searchParams.get('page') ?? 1);
+        const pageQuery = Number(searchParams.get("page") ?? 1);
         if (isValidPageNumber(pageQuery)) {
             if (pageQuery !== targetPage) setTargetPage(pageQuery);
         }
@@ -76,8 +76,8 @@ const Wishes = () => {
                             count={totalPageCount}
                             page={currentPage}
                             onChange={(_event, value) =>
-                                setSearchParams(searchParams => {
-                                    searchParams.set('page', String(value));
+                                setSearchParams((searchParams) => {
+                                    searchParams.set("page", String(value));
                                     return searchParams;
                                 })
                             }
@@ -86,7 +86,7 @@ const Wishes = () => {
                     )}
                     {wishes && (
                         <Grid container spacing={2}>
-                            {wishes.map(wish => {
+                            {wishes.map((wish) => {
                                 const isSelected = focusedWishId === wish.id;
                                 return <WishItem key={wish.id} wish={wish} isSelected={isSelected} selectedRef={isSelected ? selectedWishRef : undefined} />;
                             })}
@@ -99,8 +99,8 @@ const Wishes = () => {
                             count={totalPageCount}
                             page={currentPage}
                             onChange={(_event, value) =>
-                                setSearchParams(searchParams => {
-                                    searchParams.set('page', String(value));
+                                setSearchParams((searchParams) => {
+                                    searchParams.set("page", String(value));
                                     return searchParams;
                                 })
                             }
@@ -120,7 +120,7 @@ interface WishItemProps {
 }
 
 const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
-    const [openedDialog, setOpenedDialog] = useState<'Detail' | 'Reply' | 'Reaction'>();
+    const [openedDialog, setOpenedDialog] = useState<"Detail" | "Reply" | "Reaction">();
     const [, setSearchParams] = useSearchParams();
     const { currentUserRelation } = useCurrentUserRelationContext();
     const { me } = useCurrentUserContext();
@@ -129,7 +129,7 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
 
     const getDialog = () => {
         switch (openedDialog) {
-            case 'Detail':
+            case "Detail":
                 return (
                     <DetailDialog
                         me={me}
@@ -138,25 +138,25 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
                         relatedUserName={currentUserRelation.related_username}
                     />
                 );
-            case 'Reply':
+            case "Reply":
                 return <ReplyDialog wish={wish} currentRelation={currentUserRelation} onClose={() => setOpenedDialog(undefined)} />;
-            case 'Reaction':
+            case "Reaction":
                 return <ReactionsDialog wish={wish} currentRelation={currentUserRelation} onClose={() => setOpenedDialog(undefined)} />;
         }
     };
 
     return (
         <StyledGrid item xs={12} sm={6} md={4} ref={selectedRef}>
-            <Card className={`card${isSelected ? ' card-selected' : ''}`}>
+            <Card className={`card${isSelected ? " card-selected" : ""}`}>
                 <CardContent>
                     <Stack direction="row" justifyContent="space-between">
                         {me !== undefined && (
-                            <Typography className={`from-name${wish.ticket.is_special ? ' special-ticket' : ''}`}>
+                            <Typography className={`from-name${wish.ticket.is_special ? " special-ticket" : ""}`}>
                                 {wish.ticket.giving_user_id === me.id ? currentUserRelation.related_username : me.username}の
-                                {wish.ticket.is_special ? '特別な' : ''}お願い
+                                {wish.ticket.is_special ? "特別な" : ""}お願い
                             </Typography>
                         )}
-                        <Typography className="post-time">{format(new Date(wish.created_at), 'yyyy-MM-dd HH:mm').replace(' ', '\n')}</Typography>
+                        <Typography className="post-time">{format(new Date(wish.created_at), "yyyy-MM-dd HH:mm").replace(" ", "\n")}</Typography>
                     </Stack>
                     <Typography className="text">{wish.description}</Typography>
                 </CardContent>
@@ -170,7 +170,7 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
                                     if (me === undefined || wish.ticket.giving_user_id !== me.id) return;
                                     const reactions = Array.from(wish.reactions);
                                     reactions.splice(idx, 1);
-                                    updateReactions(currentUserRelation.id, wish.id, reactions.join('')).catch(_ => {});
+                                    updateReactions(currentUserRelation.id, wish.id, reactions.join("")).catch((_) => {});
                                 }}
                                 className="reaction"
                             >
@@ -181,11 +181,11 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
                             <IconButton
                                 size="small"
                                 onClick={() => {
-                                    setSearchParams(searchParams => {
-                                        searchParams.set('wishId', wish.id);
+                                    setSearchParams((searchParams) => {
+                                        searchParams.set("wishId", wish.id);
                                         return searchParams;
                                     });
-                                    setOpenedDialog('Reaction');
+                                    setOpenedDialog("Reaction");
                                 }}
                             >
                                 <AddReactionOutlinedIcon />
@@ -196,17 +196,17 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
                         <IconButton
                             size="small"
                             onClick={() => {
-                                setSearchParams(searchParams => {
-                                    searchParams.set('wishId', wish.id);
+                                setSearchParams((searchParams) => {
+                                    searchParams.set("wishId", wish.id);
                                     return searchParams;
                                 });
-                                setOpenedDialog('Reply');
+                                setOpenedDialog("Reply");
                             }}
                         >
                             <ReplyIcon />
                         </IconButton>
                     )}
-                    <IconButton size="small" onClick={() => setOpenedDialog('Detail')}>
+                    <IconButton size="small" onClick={() => setOpenedDialog("Detail")}>
                         <InfoIcon />
                     </IconButton>
                 </CardActions>

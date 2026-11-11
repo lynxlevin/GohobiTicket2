@@ -1,8 +1,8 @@
-import { useCallback, useContext } from 'react';
-import { WishContext } from '../contexts/wish-context';
-import { WishAPI } from '../apis/WishAPI';
-import { WishReplyAPI } from '../apis/WishReplyAPI';
-import useGlobalErrorContext from './useGlobalErrorContext';
+import { useCallback, useContext } from "react";
+import { WishAPI } from "../apis/WishAPI";
+import { WishReplyAPI } from "../apis/WishReplyAPI";
+import { WishContext } from "../contexts/wish-context";
+import useGlobalErrorContext from "./useGlobalErrorContext";
 
 const useWishContext = () => {
     const WISH_PAGE_SIZE = 10;
@@ -41,17 +41,17 @@ const useWishContext = () => {
 
     const updateReactions = async (userRelationId: number, wishId: string, reactions: string) => {
         await WishAPI.updateReactions(userRelationId, wishId, reactions)
-            .then(_ => {
+            .then((_) => {
                 if (wishes !== undefined) {
-                    wishContext.setWishes(prev => {
+                    wishContext.setWishes((prev) => {
                         const toBe = [...prev!];
-                        const wish = toBe.find(w => w.id === wishId);
+                        const wish = toBe.find((w) => w.id === wishId);
                         if (wish !== undefined) wish.reactions = reactions;
                         return toBe;
                     });
                 }
                 if (currentWish !== undefined) {
-                    wishContext.setCurrentWish(prev => {
+                    wishContext.setCurrentWish((prev) => {
                         return { ...prev!, reactions };
                     });
                 }
@@ -61,11 +61,11 @@ const useWishContext = () => {
 
     const reply = async (userRelationId: number, wishId: string, description: string) => {
         await WishAPI.reply(userRelationId, wishId, description)
-            .then(_ => {
+            .then((_) => {
                 if (wishes !== undefined) {
-                    wishContext.setWishes(prev => {
+                    wishContext.setWishes((prev) => {
                         const toBe = [...prev!];
-                        const wish = toBe.find(w => w.id === wishId);
+                        const wish = toBe.find((w) => w.id === wishId);
                         if (wish !== undefined) wish.has_replies = true;
                         return toBe;
                     });
@@ -79,11 +79,11 @@ const useWishContext = () => {
 
     const updateReplyReactions = async (userRelationId: number, wishReplyId: string, reactions: string, wishId: string) => {
         await WishReplyAPI.updateReactions(userRelationId, wishReplyId, reactions)
-            .then(_ => {
+            .then((_) => {
                 if (currentWish !== undefined && currentWish.id === wishId) {
-                    wishContext.setCurrentWish(prev => {
+                    wishContext.setCurrentWish((prev) => {
                         const toBe = { ...prev! };
-                        const reply = toBe.replies.find(r => r.id === wishReplyId);
+                        const reply = toBe.replies.find((r) => r.id === wishReplyId);
                         if (reply === undefined) return undefined;
                         reply.reactions = reactions;
                         return toBe;

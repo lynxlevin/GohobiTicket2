@@ -1,9 +1,9 @@
-import BookIcon from '@mui/icons-material/Book';
-import RedeemIcon from '@mui/icons-material/Redeem';
-import SwitchAccessShortcutIcon from '@mui/icons-material/SwitchAccessShortcut';
-import { Badge, BottomNavigation, BottomNavigationAction, Paper } from '@mui/material';
+import BookIcon from "@mui/icons-material/Book";
+import RedeemIcon from "@mui/icons-material/Redeem";
+import SwitchAccessShortcutIcon from "@mui/icons-material/SwitchAccessShortcut";
+import { Badge, BottomNavigation, BottomNavigationAction, Paper } from "@mui/material";
 
-export type NavItem = 'giving_tickets' | 'receiving_tickets' | 'wishes' | 'diaries';
+export type NavItem = "giving_tickets" | "receiving_tickets" | "wishes" | "diaries";
 export interface BottomNavBadges {
     givingTickets?: number;
     receivingTickets?: number;
@@ -23,7 +23,7 @@ interface BaseBottomNavProps {
 
 const BaseBottomNav = ({ selectedNavItem, handleSelect, navActions, badges }: BaseBottomNavProps) => {
     return (
-        <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 1100 }} elevation={3}>
+        <Paper sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 1100 }} elevation={3}>
             <BottomNavigation showLabels value={selectedNavItem} onChange={handleSelect}>
                 <BottomNavigationAction
                     value="giving_tickets"
@@ -32,7 +32,7 @@ const BaseBottomNav = ({ selectedNavItem, handleSelect, navActions, badges }: Ba
                         <Badge
                             badgeContent={badges?.givingTickets}
                             color="primary"
-                            variant={badges?.givingTickets === 0 ? 'dot' : 'standard'}
+                            variant={badges?.givingTickets === 0 ? "dot" : "standard"}
                             showZero
                             max={999}
                         >
@@ -48,11 +48,11 @@ const BaseBottomNav = ({ selectedNavItem, handleSelect, navActions, badges }: Ba
                         <Badge
                             badgeContent={badges?.receivingTickets}
                             color="primary"
-                            variant={badges?.receivingTickets === 0 ? 'dot' : 'standard'}
+                            variant={badges?.receivingTickets === 0 ? "dot" : "standard"}
                             showZero
                             max={999}
                         >
-                            <SwitchAccessShortcutIcon style={{ rotate: '180deg' }} />
+                            <SwitchAccessShortcutIcon style={{ rotate: "180deg" }} />
                         </Badge>
                     }
                     onClick={navActions.receiving_tickets}
@@ -62,7 +62,7 @@ const BaseBottomNav = ({ selectedNavItem, handleSelect, navActions, badges }: Ba
                     value="diaries"
                     label="日記"
                     icon={
-                        <Badge badgeContent={badges?.diaries} color="primary" variant={badges?.diaries === 0 ? 'dot' : 'standard'} showZero max={999}>
+                        <Badge badgeContent={badges?.diaries} color="primary" variant={badges?.diaries === 0 ? "dot" : "standard"} showZero max={999}>
                             <BookIcon />
                         </Badge>
                     }

@@ -1,6 +1,6 @@
-import { Dialog, DialogContent, Typography } from '@mui/material';
-import { format } from 'date-fns';
-import { ITicket } from '../../types/ticket';
+import { Dialog, DialogContent, Typography } from "@mui/material";
+import { format } from "date-fns";
+import type { ITicket } from "../../types/ticket";
 
 interface UseDetailDialogProps {
     onClose: () => void;
@@ -14,7 +14,7 @@ const UseDetailDialog = (props: UseDetailDialogProps) => {
         <Dialog open={true} onClose={onClose} fullWidth>
             <DialogContent>
                 <Typography gutterBottom variant="subtitle1" mt={1} mb={1}>
-                    {format(new Date(ticket.gift_date), 'yyyy-MM-dd E')}
+                    {format(new Date(ticket.gift_date), "yyyy-MM-dd E")}
                 </Typography>
                 <Typography whiteSpace="pre-wrap">{ticket.wish?.description}</Typography>
             </DialogContent>

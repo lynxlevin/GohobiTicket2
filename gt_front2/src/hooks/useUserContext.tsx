@@ -1,7 +1,7 @@
-import { useContext } from 'react';
-import { UserContext } from '../contexts/user-context';
-import { UserAPI } from '../apis/UserAPI';
-import useGlobalErrorContext from './useGlobalErrorContext';
+import { useContext } from "react";
+import { UserAPI } from "../apis/UserAPI";
+import { UserContext } from "../contexts/user-context";
+import useGlobalErrorContext from "./useGlobalErrorContext";
 
 const useUserContext = () => {
     const userContext = useContext(UserContext);
@@ -11,7 +11,7 @@ const useUserContext = () => {
 
     const getMe = () => {
         UserAPI.session()
-            .then(res => {
+            .then((res) => {
                 userContext.setMe(res.data);
             })
             .catch(handleAPIError);

@@ -1,7 +1,7 @@
-import { AxiosResponse } from 'axios';
-import client from './axios';
-import { IDiary } from '../types/diary';
-import { format } from 'date-fns';
+import type { AxiosResponse } from "axios";
+import { format } from "date-fns";
+import type { IDiary } from "../types/diary";
+import client from "./axios";
 
 export interface ListDiariesRequest {
     userRelationId: number;
@@ -23,14 +23,14 @@ export interface UpdateDiaryRequest {
 }
 
 export const DiaryAPI = {
-    BASE_URL: '/api/diaries/',
+    BASE_URL: "/api/diaries/",
 
     list: async ({ userRelationId, dateGte, dateLte }: ListDiariesRequest): Promise<AxiosResponse<IDiary[]>> => {
         let url = DiaryAPI.BASE_URL;
         const queries = [`user_relation_id=${userRelationId}`];
-        if (dateGte) queries.push(`date_gte=${format(dateGte, 'yyyy-MM-dd')}`);
-        if (dateLte) queries.push(`date_lte=${format(dateLte, 'yyyy-MM-dd')}`);
-        url += `?${queries.join('&')}`;
+        if (dateGte) queries.push(`date_gte=${format(dateGte, "yyyy-MM-dd")}`);
+        if (dateLte) queries.push(`date_lte=${format(dateLte, "yyyy-MM-dd")}`);
+        url += `?${queries.join("&")}`;
         return await client.get(url);
     },
     create: async (props: CreateDiaryRequest): Promise<AxiosResponse<IDiary>> => {

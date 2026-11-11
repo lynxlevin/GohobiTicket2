@@ -1,5 +1,5 @@
-import { createContext, Dispatch, ReactNode, SetStateAction, useState } from 'react';
-import { IWish, IWishWithReplies } from '../types/ticket';
+import { createContext, type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import type { IWish, IWishWithReplies } from "../types/ticket";
 
 interface WishPage {
     currentPage: number;

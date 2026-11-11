@@ -1,6 +1,6 @@
-import { css } from '@emotion/react';
-import styled from '@emotion/styled';
-import { CardMedia } from '@mui/material';
+import { css } from "@emotion/react";
+import styled from "@emotion/styled";
+import { CardMedia } from "@mui/material";
 
 interface SpecialStampProps {
     randKey?: number;
@@ -12,9 +12,9 @@ const SpecialStamp = (props: SpecialStampProps) => {
     return (
         // https://www.pressman.ne.jp/archives/18598
         <SpecialStampDiv randKey={randKey ?? 0}>
-            <CardMedia className='stamp' component='img' image='/apple-touch-icon.png' />
-            <div className='postmark-div'>
-                <div className='postmark'>SPECIAL</div>
+            <CardMedia className="stamp" component="img" image="/apple-touch-icon.png" />
+            <div className="postmark-div">
+                <div className="postmark">SPECIAL</div>
             </div>
         </SpecialStampDiv>
     );
@@ -55,13 +55,13 @@ const postmarkRotation = (props: { randKey: number }) => {
     let deg;
     switch (props.randKey % 3) {
         case 0:
-            deg = '3deg';
+            deg = "3deg";
             break;
         case 1:
-            deg = '-8deg';
+            deg = "-8deg";
             break;
         case 2:
-            deg = '-25deg';
+            deg = "-25deg";
             break;
     }
     return css`

@@ -1,20 +1,20 @@
-import ExpandMore from '@mui/icons-material/ExpandMore';
-import MenuIcon from '@mui/icons-material/Menu';
-import PersonIcon from '@mui/icons-material/Person';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import SellIcon from '@mui/icons-material/Sell';
-import SearchIcon from '@mui/icons-material/Search';
-import SettingsIcon from '@mui/icons-material/Settings';
-import { AppBar, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Toolbar } from '@mui/material';
-import { ReactNode, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import useTicketContext from '../hooks/useTicketContext';
-import useDiaryContext from '../hooks/useDiaryContext';
-import useDiaryTagContext from '../hooks/useDiaryTagContext';
-import usePagePath from '../hooks/usePagePath';
-import { IUserRelation } from '../types/user_relation';
-import useWishContext from '../hooks/useWishContext';
-import useGlobalErrorContext from '../hooks/useGlobalErrorContext';
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import MenuIcon from "@mui/icons-material/Menu";
+import PersonIcon from "@mui/icons-material/Person";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import SearchIcon from "@mui/icons-material/Search";
+import SellIcon from "@mui/icons-material/Sell";
+import SettingsIcon from "@mui/icons-material/Settings";
+import { AppBar, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Toolbar } from "@mui/material";
+import { type ReactNode, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import useDiaryContext from "../hooks/useDiaryContext";
+import useDiaryTagContext from "../hooks/useDiaryTagContext";
+import useGlobalErrorContext from "../hooks/useGlobalErrorContext";
+import usePagePath from "../hooks/usePagePath";
+import useTicketContext from "../hooks/useTicketContext";
+import useWishContext from "../hooks/useWishContext";
+import type { IUserRelation } from "../types/user_relation";
 
 interface CommonAppBarProps {
     userRelations: IUserRelation[];
@@ -44,7 +44,7 @@ const CommonAppBar = ({ userRelations, currentRelation, leftItem }: CommonAppBar
     };
 
     return (
-        <AppBar position="fixed" sx={{ bgcolor: 'primary.light' }}>
+        <AppBar position="fixed" sx={{ bgcolor: "primary.light" }}>
             <Toolbar>
                 {leftItem}
                 <div style={{ flexGrow: 1 }} />
@@ -55,11 +55,11 @@ const CommonAppBar = ({ userRelations, currentRelation, leftItem }: CommonAppBar
                             navigate(`/user_relations/${currentRelation?.id}/search?tab=${pagePath}`);
                         }}
                     >
-                        <SearchIcon sx={{ color: 'rgba(0,0,0,0.67)' }} />
+                        <SearchIcon sx={{ color: "rgba(0,0,0,0.67)" }} />
                     </IconButton>
                 )}
                 <IconButton onClick={() => setTopBarDrawerOpen(true)}>
-                    <MenuIcon sx={{ color: 'rgba(0,0,0,0.67)' }} />
+                    <MenuIcon sx={{ color: "rgba(0,0,0,0.67)" }} />
                 </IconButton>
                 <Drawer anchor="right" open={topBarDrawerOpen} onClose={() => setTopBarDrawerOpen(false)}>
                     <List>
@@ -76,7 +76,7 @@ const CommonAppBar = ({ userRelations, currentRelation, leftItem }: CommonAppBar
                                 <ListItemText>更新</ListItemText>
                             </ListItemButton>
                         </ListItem>
-                        {pagePath === 'diaries' && (
+                        {pagePath === "diaries" && (
                             <ListItem>
                                 <ListItemButton
                                     disableGutters
@@ -98,13 +98,13 @@ const CommonAppBar = ({ userRelations, currentRelation, leftItem }: CommonAppBar
                                 <ListItemIcon>
                                     <PersonIcon />
                                 </ListItemIcon>
-                                <ListItemText>{currentRelation ? '他の友達' : '友達'}</ListItemText>
+                                <ListItemText>{currentRelation ? "他の友達" : "友達"}</ListItemText>
                             </ListItemButton>
                             <ExpandMore />
                         </ListItem>
                         <List component="div" disablePadding>
                             {otherRelations !== undefined &&
-                                otherRelations.map(relation => (
+                                otherRelations.map((relation) => (
                                     <ListItem key={relation.id}>
                                         <ListItemButton
                                             onClick={() => {
@@ -123,7 +123,7 @@ const CommonAppBar = ({ userRelations, currentRelation, leftItem }: CommonAppBar
                             <ListItemButton
                                 disableGutters
                                 onClick={() => {
-                                    navigate('/settings');
+                                    navigate("/settings");
                                 }}
                             >
                                 <ListItemIcon>

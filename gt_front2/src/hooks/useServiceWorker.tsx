@@ -2,13 +2,13 @@
 // use `npm run production_local` to test this feature.
 const useServiceWorker = () => {
     const getPushManager = async () => {
-        if (!('Notification' in window)) return undefined;
-        if (!('serviceWorker' in navigator)) return undefined;
+        if (!("Notification" in window)) return undefined;
+        if (!("serviceWorker" in navigator)) return undefined;
 
         return await Promise.race([
             navigator.serviceWorker.ready,
             new Promise((resolve, _) => setTimeout(() => resolve(undefined), 1000)) as Promise<undefined>,
-        ]).then(worker => {
+        ]).then((worker) => {
             if (worker === undefined || !worker.pushManager) return undefined;
             return worker.pushManager;
         });
@@ -17,23 +17,24 @@ const useServiceWorker = () => {
     const subscribeToWebPush = async () => {
         const pushManager = await getPushManager();
         if (pushManager === undefined) {
-            throw new Error('This Browser does not support Web Push.');
+            throw new Error("This Browser does not support Web Push.");
         }
         const vapidPublicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
         if (vapidPublicKey === undefined) {
-            throw new Error('VAPID_PUBLIC_KEY not set.');
+            throw new Error("VAPID_PUBLIC_KEY not set.");
         }
 
         switch (window.Notification.permission) {
-            case 'default':
+            case "default": {
                 const result = await window.Notification.requestPermission();
-                if (result !== 'granted') {
-                    throw new Error('WebPush has been disabled. Try again.');
+                if (result !== "granted") {
+                    throw new Error("WebPush has been disabled. Try again.");
                 }
                 break;
-            case 'denied':
-                throw new Error('WebPush is blocked. Check your settings.');
-            case 'granted':
+            }
+            case "denied":
+                throw new Error("WebPush is blocked. Check your settings.");
+            case "granted":
                 break;
         }
 
@@ -48,13 +49,13 @@ const useServiceWorker = () => {
     const unsubscribeFromWebPush = async () => {
         const pushManager = await getPushManager();
         if (pushManager === undefined) {
-            throw new Error('pushManager undefined');
+            throw new Error("pushManager undefined");
         }
-        pushManager.getSubscription().then(subscription => {
+        pushManager.getSubscription().then((subscription) => {
             if (!subscription) {
-                throw new Error('no active subscription');
+                throw new Error("no active subscription");
             }
-            subscription.unsubscribe().catch(e => {
+            subscription.unsubscribe().catch((e) => {
                 throw e;
             });
         });

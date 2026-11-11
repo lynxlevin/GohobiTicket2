@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import usePagePath from '../hooks/usePagePath';
-import BaseBottomNav, { type NavItem } from './BaseBottomNav';
-import useWishContext from '../hooks/useWishContext';
-import { IUserRelation } from '../types/user_relation';
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import usePagePath from "../hooks/usePagePath";
+import useWishContext from "../hooks/useWishContext";
+import type { IUserRelation } from "../types/user_relation";
+import BaseBottomNav, { type NavItem } from "./BaseBottomNav";
 
 interface BottomNavProps {
     userRelations: IUserRelation[];
@@ -24,7 +24,7 @@ const BottomNav = ({ userRelations }: BottomNavProps) => {
     const navActions = {
         giving_tickets: () => {
             const url =
-                userRelationId !== undefined ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/giving_tickets` : '/login?to=giving_tickets';
+                userRelationId !== undefined ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/giving_tickets` : "/login?to=giving_tickets";
             navigate(url);
             window.scroll({ top: 0 });
         },
@@ -32,25 +32,25 @@ const BottomNav = ({ userRelations }: BottomNavProps) => {
             const url =
                 userRelationId !== undefined
                     ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/receiving_tickets`
-                    : '/login?to=receiving_tickets';
+                    : "/login?to=receiving_tickets";
             navigate(url);
             window.scroll({ top: 0 });
         },
         wishes: () => {
             clearCurrentWish();
-            const url = userRelationId !== undefined ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/wishes` : '/login?to=wishes';
+            const url = userRelationId !== undefined ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/wishes` : "/login?to=wishes";
             navigate(url);
             window.scroll({ top: 0 });
         },
         diaries: () => {
-            const url = userRelationId !== undefined ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/diaries` : '/login?to=diaries';
+            const url = userRelationId !== undefined ? `/user_relations/${pathUserRelationId ?? userRelations![0].id}/diaries` : "/login?to=diaries";
             navigate(url);
             window.scroll({ top: 0 });
         },
     };
 
     useEffect(() => {
-        setSelected(pagePath === 'search' ? undefined : pagePath);
+        setSelected(pagePath === "search" ? undefined : pagePath);
     }, [pagePath]);
     return <BaseBottomNav selectedNavItem={selected} handleSelect={handleSelect} navActions={navActions} />;
 };

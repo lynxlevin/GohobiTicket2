@@ -1,6 +1,6 @@
-import React from 'react';
-import { useSearchParams } from 'react-router-dom';
-import BaseBottomNav, { BottomNavBadges, type NavItem } from './BaseBottomNav';
+import type React from "react";
+import { useSearchParams } from "react-router-dom";
+import BaseBottomNav, { type BottomNavBadges, type NavItem } from "./BaseBottomNav";
 
 interface SearchBottomNavParams {
     selected?: NavItem;
@@ -18,15 +18,15 @@ const SearchBottomNav = ({ selected, setSelected, badges }: SearchBottomNavParam
 
     const navActions = {
         giving_tickets: () => {
-            setSearchParams({ tab: 'giving_tickets' });
+            setSearchParams({ tab: "giving_tickets" });
             window.scroll({ top: 0 });
         },
         receiving_tickets: () => {
-            setSearchParams({ tab: 'receiving_tickets' });
+            setSearchParams({ tab: "receiving_tickets" });
             window.scroll({ top: 0 });
         },
         diaries: () => {
-            setSearchParams({ tab: 'diaries' });
+            setSearchParams({ tab: "diaries" });
             window.scroll({ top: 0 });
         },
     };

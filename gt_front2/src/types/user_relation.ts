@@ -3,9 +3,9 @@ export interface IUserRelation {
     related_username: string;
     giving_ticket_img: string | null;
     receiving_ticket_img: string | null;
-    first_giving_ticket_date:  string | null;
+    first_giving_ticket_date: string | null;
     first_receiving_ticket_date: string | null;
     first_diary_date: string | null;
 }
 
-export type RelationKind = 'Receiving' | 'Giving';
+export type RelationKind = "Receiving" | "Giving";

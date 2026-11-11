@@ -1,13 +1,13 @@
-import { Box, Container, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Typography } from '@mui/material';
-import LogoutIcon from '@mui/icons-material/Logout';
-import NotificationsIcon from '@mui/icons-material/Notifications';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import SecurityUpdateGoodIcon from '@mui/icons-material/SecurityUpdateGood';
-import CommonAppBar from '../../components/CommonAppBar';
-import BottomNav from '../../components/BottomNav';
-import { useNavigate } from 'react-router-dom';
-import useUserAPI from '../../hooks/useUserAPI';
-import useCurrentUserContext from '../../hooks/useCurrentUserContext';
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import LogoutIcon from "@mui/icons-material/Logout";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import SecurityUpdateGoodIcon from "@mui/icons-material/SecurityUpdateGood";
+import { Box, Container, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import BottomNav from "../../components/BottomNav";
+import CommonAppBar from "../../components/CommonAppBar";
+import useCurrentUserContext from "../../hooks/useCurrentUserContext";
+import useUserAPI from "../../hooks/useUserAPI";
 
 const LIST_ITEM_MARGIN = 1.5;
 
@@ -43,7 +43,7 @@ const NavigationListItem = ({ path, icon, name }: { path: string; icon: JSX.Elem
                 window.scroll({ top: 0 });
             }}
         >
-            <ListItemAvatar sx={{ lineHeight: '1em' }}>{icon}</ListItemAvatar>
+            <ListItemAvatar sx={{ lineHeight: "1em" }}>{icon}</ListItemAvatar>
             <ListItemText>{name}</ListItemText>
             <ChevronRightIcon />
         </ListItemButton>
@@ -53,7 +53,7 @@ const NavigationListItem = ({ path, icon, name }: { path: string; icon: JSX.Elem
 const ButtonListItem = ({ onClick, icon, name }: { onClick: () => void; icon: JSX.Element; name: string }) => {
     return (
         <ListItemButton sx={{ marginBottom: LIST_ITEM_MARGIN }} onClick={onClick}>
-            <ListItemAvatar sx={{ lineHeight: '1em' }}>{icon}</ListItemAvatar>
+            <ListItemAvatar sx={{ lineHeight: "1em" }}>{icon}</ListItemAvatar>
             <ListItemText>{name}</ListItemText>
         </ListItemButton>
     );
