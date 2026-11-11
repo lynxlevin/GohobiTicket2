@@ -25,20 +25,6 @@
     "serve": "vite preview",
     "production_local": "npm run build && npm run serve"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "prettier": {
-    "printWidth": 160,
-    "singleQuote": true,
-    "semi": true,
-    "tabWidth": 4,
-    "trailingComma": "all",
-    "arrowParens": "avoid"
-  },
   "browserslist": {
     "production": [
       ">0.2%",
@@ -55,7 +41,6 @@
     "@biomejs/biome": "^2.6.4",
     "@types/react-router-dom": "^5.3.3",
     "@vitejs/plugin-react": "^6.2.0",
-    "prettier": "^3.1.1",
     "typescript": "^5.9.3",
     "vite": "^8.3.5",
     "vite-plugin-pwa": "^2.0.0",
@@ -64,11 +49,6 @@
     "workbox-precaching": "^7.4.1",
     "workbox-routing": "^7.4.1",
     "workbox-strategies": "^7.4.1"
-  },
-  "jest": {
-    "transformIgnorePatterns": [
-      "node_modules/(?!@axios)/"
-    ]
   },
   "volta": {
     "node": "26.13.0",
