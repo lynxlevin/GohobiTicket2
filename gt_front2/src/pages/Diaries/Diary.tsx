@@ -56,8 +56,8 @@ const Diary = ({ diary, firstUnreadDiaryRef }: DiaryProps) => {
     }, [prevStatus, diary.status]);
 
     return (
-        <StyledGrid item xs={12} sm={6} md={4} ref={firstUnreadDiaryRef}>
             {diary.status !== "Read" && getStatusBadge}
+        <StyledGrid size={{ xs: 12, sm: 6, md: 4 }} ref={firstUnreadDiaryRef}>
             <Card className="card">
                 <CardContent>
                     <MoonPhase date={date} />

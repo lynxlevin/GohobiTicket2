@@ -63,9 +63,9 @@ const Ticket = ({ ticket, relationKind, currentUserRelation }: TicketProps) => {
     }, [prevStatus, ticket.status]);
 
     return (
-        <StyledGrid item xs={12} sm={6} md={4} status={ticket.status}>
             {relationKind === "Giving" && ticket.status === "Draft" && getStatusBadge}
             {relationKind === "Receiving" && ticket.status !== "Draft" && getStatusBadge}
+        <StyledGrid size={{ xs: 12, sm: 6, md: 4 }} status={ticket.status}>
             <Card className="card">
                 <CardContent>
                     <div className="relative-div">

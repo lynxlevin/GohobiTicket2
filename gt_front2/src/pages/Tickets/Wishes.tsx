@@ -146,7 +146,7 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
     };
 
     return (
-        <StyledGrid item xs={12} sm={6} md={4} ref={selectedRef}>
+        <StyledGrid size={{ xs: 12, sm: 6, md: 4 }} ref={selectedRef}>
             <Card className={`card${isSelected ? " card-selected" : ""}`}>
                 <CardContent>
                     <Stack direction="row" justifyContent="space-between">
