@@ -28,9 +28,11 @@ const Wishes = () => {
     const { pushGlobalError, removeGlobalErrors } = useGlobalErrorContext();
     const selectedWishRef = useRef<HTMLDivElement | null>(null);
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: <focusedWishId | targetPage => one unnecessary loop; pushGlobalError | removeGlobalErrors => infinite loop>
     useEffect(() => {
+        console.log("useEffect");
         const isValidPageNumber = (pageQuery: number) => {
-            if (isNaN(pageQuery) || pageQuery < 1 || !Number.isInteger(pageQuery)) {
+            if (Number.isNaN(pageQuery) || pageQuery < 1 || !Number.isInteger(pageQuery)) {
                 pushGlobalError({
                     message: "URLクエリのpageは自然数にしてください。",
                     componentName: "Wishes page",
@@ -43,25 +45,24 @@ const Wishes = () => {
             }
         };
         const wishId = searchParams.get("wishId");
+        if (focusedWishId !== wishId) console.log("setFocusedWishId");
         if (focusedWishId !== wishId) setFocusedWishId(wishId);
         const pageQuery = Number(searchParams.get("page") ?? 1);
         if (isValidPageNumber(pageQuery)) {
+            if (pageQuery !== targetPage) console.log("setTargetPage(pageQuery)");
             if (pageQuery !== targetPage) setTargetPage(pageQuery);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams]);
     useEffect(() => {
         if (targetPage === undefined) return;
         if (currentPage !== undefined && currentPage === targetPage) return;
         getWishes(currentUserRelation.id, targetPage);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentPage, currentUserRelation.id, targetPage]);
+    }, [currentPage, currentUserRelation.id, targetPage, getWishes]);
     useEffect(() => {
         if (wishes === undefined) return;
         if (focusedWishId === null) return;
         if (selectedWishRef.current === null) return;
         window.scroll({ top: selectedWishRef.current.offsetTop - 50 });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [wishes, focusedWishId]);
     return (
         <>
@@ -164,7 +165,10 @@ const WishItem = ({ wish, isSelected, selectedRef }: WishItemProps) => {
                     <Stack direction="row" mr="auto">
                         {Array.from(wish.reactions).map((reaction, idx) => (
                             <IconButton
-                                key={`${wish.id}-reaction-${idx}`}
+                                key={`${wish.id}-reaction-${
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: <reaction has no id>
+                                    idx
+                                }`}
                                 size="small"
                                 onClick={() => {
                                     if (me === undefined || wish.ticket.giving_user_id !== me.id) return;

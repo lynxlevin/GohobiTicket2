@@ -3,7 +3,7 @@ import styled from "@emotion/styled";
 import EditIcon from "@mui/icons-material/Edit";
 import { Badge, Button, Card, CardActions, CardContent, Grid, IconButton, Typography } from "@mui/material";
 import { format } from "date-fns";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import useOnScreen from "../../hooks/useOnScreen";
 import useTicketContext from "../../hooks/useTicketContext";
 import type { ITicket, TicketStatus } from "../../types/ticket";
@@ -28,44 +28,22 @@ const Ticket = ({ ticket, relationKind, currentUserRelation }: TicketProps) => {
     const ref = useRef(null);
     const observeVisibility = relationKind === "Receiving" && ticket.status !== "Read";
     const { isVisible } = useOnScreen(ref, observeVisibility);
-    const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
     const [prevStatus, setPrevStatus] = useState<TicketStatus | null>(null);
 
-    useEffect(() => {
-        if (relationKind === "Giving") return;
-        if (isVisible) {
-            setTimer(
-                setTimeout(async () => {
-                    setPrevStatus(ticket.status);
-                    await readTicket(ticket).catch((_) => {});
-                }, 3000),
-            );
-        }
-        if (!isVisible && timer !== null) {
-            clearTimeout(timer);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isVisible, relationKind]);
-
-    const getStatusBadge = useMemo(() => {
-        const status = prevStatus ? prevStatus : ticket.status;
-        if (status === "Read") return <></>;
-
-        let text;
-        if (status === "Unread") {
-            text = "NEW!!";
-        } else if (status === "Edited") {
-            text = "Edited!!";
-        } else if (status === "Draft") {
-            text = "Draft";
-        }
-        return <Badge className="badge" color="primary" sx={prevStatus ? { opacity: 0.45, transition: "0.5s", zIndex: 100 } : {}} badgeContent={text} />;
-    }, [prevStatus, ticket.status]);
-
     return (
-            {relationKind === "Giving" && ticket.status === "Draft" && getStatusBadge}
-            {relationKind === "Receiving" && ticket.status !== "Draft" && getStatusBadge}
         <StyledGrid size={{ xs: 12, sm: 6, md: 4 }} status={ticket.status}>
+            {relationKind === "Giving" && ticket.status === "Draft" && <Badge className="badge" color="primary" badgeContent="Draft" />}
+            {relationKind === "Receiving" && ["Unread", "Edited"].includes(prevStatus ?? ticket.status) && (
+                <ReceivingTicketStatusBadge
+                    text={(prevStatus ?? ticket.status) === "Unread" ? "NEW!!" : "Edited!!"}
+                    isPrevStatus={prevStatus !== null}
+                    isVisible={isVisible}
+                    readTicket={async () => {
+                        setPrevStatus(ticket.status);
+                        await readTicket(ticket).catch((_) => {});
+                    }}
+                />
+            )}
             <Card className="card">
                 <CardContent>
                     <div className="relative-div">
@@ -170,5 +148,34 @@ const StyledGrid = styled(Grid)((props: { status: string }) => {
         }
     `;
 });
+
+const ReceivingTicketStatusBadge = ({
+    text,
+    isPrevStatus,
+    isVisible,
+    readTicket,
+}: {
+    text: string;
+    isPrevStatus: boolean;
+    isVisible: boolean;
+    readTicket: () => Promise<void>;
+}) => {
+    const [timer, setTimer] = useState<number | null>(null);
+
+    // biome-ignore lint/correctness/useExhaustiveDependencies: <timer => infinite loop; readTicket => one loop after readTicket execution>
+    useEffect(() => {
+        if (isVisible) {
+            setTimer(setTimeout(readTicket, 3000));
+        }
+        if (!isVisible && timer !== null) {
+            clearTimeout(timer);
+        }
+        return () => {
+            if (timer !== null) clearTimeout(timer);
+        };
+    }, [isVisible]);
+
+    return <Badge className="badge" color="primary" sx={isPrevStatus ? { opacity: 0.45, transition: "0.5s", zIndex: 100 } : {}} badgeContent={text} />;
+};
 
 export default memo(Ticket);
