@@ -152,8 +152,8 @@ const NotificationSettings = () => {
         }
     };
 
-    const sendWebPush = () => {
-        WebPushSubscriptionAPI.sendWebPush();
+    const sendWebPush = (type: "MakeWish" | "WishReply") => {
+        WebPushSubscriptionAPI.sendWebPush(type);
     };
 
     useEffect(() => {
@@ -210,7 +210,8 @@ const NotificationSettings = () => {
             <Box pt={12}>{getSubscriptionStatusView()}</Box>
             {subscriptionStatus !== undefined && ["Subscribed", "BackOnly"].includes(subscriptionStatus) && (
                 <>
-                    <Button onClick={sendWebPush}>試しに自分に通知</Button>
+                    <Button onClick={() => sendWebPush("MakeWish")}>試しに自分に通知 (おねがい)</Button>
+                    <Button onClick={() => sendWebPush("WishReply")}>試しに自分に通知 (返事)</Button>
                 </>
             )}
         </>

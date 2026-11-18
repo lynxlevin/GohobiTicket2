@@ -88,7 +88,7 @@ self.addEventListener("push", (event) => {
             url += `user_relations/${payload.user_relation_id}/wishes?wishId=${payload.wish_id}`;
             break;
         case "WishReply":
-            url += `user_relations/${payload.user_relation_id}/wishes/${payload.wish_id}`;
+            url += `user_relations/${payload.user_relation_id}/wishes/${payload.wish_id}?wishReplyId=${payload.wish_reply_id}`;
             break;
     }
     const options = {
