@@ -1,13 +1,14 @@
 import { CircularProgress, Snackbar } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import ja from "date-fns/locale/ja";
+import { ja } from "date-fns/locale/ja";
 import { useEffect } from "react";
 import { Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { CurrentUserContext } from "./contexts/current-user-context";
 import useGlobalErrorContext from "./hooks/useGlobalErrorContext";
 import useUserContext from "./hooks/useUserContext";
 import useUserRelationContext from "./hooks/useUserRelationContext";
+import useWishContext from "./hooks/useWishContext";
 import Diaries from "./pages/Diaries";
 import DiaryTags from "./pages/DiaryTags";
 import Login from "./pages/Login";
@@ -21,7 +22,20 @@ import Wishes from "./pages/Tickets/Wishes";
 
 const AppRouter = () => {
     const { globalErrors, removeGlobalErrors } = useGlobalErrorContext();
+    const { clearWishCache } = useWishContext();
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: <no trigger needed>
+    useEffect(() => {
+        function clearCache() {
+            if (!document.hidden) {
+                clearWishCache();
+            }
+        }
+        document.addEventListener("visibilitychange", clearCache);
+        return () => {
+            document.removeEventListener("visibilitychange", clearCache);
+        };
+    }, []);
     return (
         <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ja} dateFormats={{ keyboardDate: "yyyy/MM/dd (E)", normalDate: "yyyy/MM/dd (E)" }}>
             <Routes>
@@ -42,7 +56,7 @@ const AppRouter = () => {
             </Routes>
             {globalErrors.map((e, i) => (
                 <Snackbar
-                    key={i}
+                    key={`${e.componentName}-${e.methodName}`}
                     open
                     message={e.message}
                     anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
