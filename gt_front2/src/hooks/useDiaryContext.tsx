@@ -96,6 +96,19 @@ const useDiaryContext = () => {
             .catch(handleAPIErrorThrowing);
     };
 
+    const deleteDiary = async (diary: IDiary) => {
+        const originalYearMonth = format(new Date(diary.date), "yyyyMM");
+        await DiaryAPI.delete(diary.id)
+            .then(() => {
+                diaryContext.setDiariesByMonth((prev) => {
+                    const toBe = { ...prev };
+                    toBe[originalYearMonth] = toBe[originalYearMonth].filter((d) => d.id !== diary.id);
+                    return toBe;
+                });
+            })
+            .catch(handleAPIErrorThrowing);
+    };
+
     return {
         diariesByMonth,
         unreadDiaries,
@@ -103,6 +116,7 @@ const useDiaryContext = () => {
         createDiary,
         updateDiary,
         readDiary,
+        deleteDiary,
         clearDiaryCache,
     };
 };

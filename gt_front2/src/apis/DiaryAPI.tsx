@@ -44,4 +44,8 @@ export const DiaryAPI = {
         const url = `${DiaryAPI.BASE_URL}${diaryId}/mark_read/`;
         return await client.put(url, {});
     },
+    delete: async(diaryId: string): Promise<AxiosResponse<null>> => {
+        const url = `${DiaryAPI.BASE_URL}${diaryId}/`;
+        return await client.delete(url);
+    },
 };

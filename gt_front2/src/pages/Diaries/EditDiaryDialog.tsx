@@ -1,11 +1,13 @@
 import {
     Box,
     Button,
+    Checkbox,
     Chip,
     Dialog,
     DialogActions,
     DialogContent,
     FormControl,
+    FormControlLabel,
     InputLabel,
     MenuItem,
     Select,
@@ -25,8 +27,9 @@ interface EditDiaryDialogProps {
 }
 
 const EditDiaryDialog = ({ onClose, diary }: EditDiaryDialogProps) => {
-    const { updateDiary } = useDiaryContext();
+    const { updateDiary, deleteDiary } = useDiaryContext();
     const { diaryTags } = useDiaryTagContext();
+    const [willDelete, setWillDelete] = useState(false);
 
     const [date, setDate] = useState<Date>(new Date(diary.date));
     const [tags, setTags] = useState<IDiaryTag[]>(diary.tags);
@@ -51,6 +54,7 @@ const EditDiaryDialog = ({ onClose, diary }: EditDiaryDialogProps) => {
     return (
         <Dialog open={true} onClose={onClose} fullWidth>
             <DialogContent>
+                <FormControlLabel label="削除" control={<Checkbox checked={willDelete} onChange={(event) => setWillDelete(event.target.checked)} />} />
                 <MobileDatePicker label="日付" value={date} onChange={onChangeDate} showDaysOutsideCurrentMonth closeOnSelect sx={{ mb: 1 }} />
                 {diaryTags !== undefined && (
                     <FormControl sx={{ width: "100%", mb: 1 }}>
@@ -92,12 +96,20 @@ const EditDiaryDialog = ({ onClose, diary }: EditDiaryDialogProps) => {
                 <TextField value={entry} onChange={(event) => setEntry(event.target.value)} label="内容" multiline fullWidth minRows={5} />
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", py: 2 }}>
+                {willDelete ? (
+                    <Button variant="contained" color="error" onClick={() => deleteDiary(diary).catch((_) => {})}>
+                        削除する
+                    </Button>
+                ) : (
+                    <>
                 <Button variant="contained" onClick={handleSubmit}>
                     修正する
                 </Button>
                 <Button variant="outlined" onClick={onClose} sx={{ color: "primary.dark" }}>
                     キャンセル
                 </Button>
+                    </>
+                )}
             </DialogActions>
         </Dialog>
     );
